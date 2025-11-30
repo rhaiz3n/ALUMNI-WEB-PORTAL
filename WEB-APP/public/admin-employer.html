@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Employer Registrations | TUP - Cavite</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Albert+Sans:wght@400;500;700&family=Sanchez&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="/Logo2.png">
+  <style>
+    :root{--accent:#0d6efd;--bg:#f8f9fa}
+    body{font-family:'Albert Sans',sans-serif;background:var(--bg);color:#222}
+    /* Loader overlay */
+    #loader-wrapper { position: fixed; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; background:rgb(230, 230, 230); z-index:1400; }
+    .progress-bar-custom { left: 100px; width:0%; height:10px; background-color: maroon; border-radius:6px; transition: width .2s linear; margin: auto;}
+    /* Navbar / header */
+    .navbar-brand img{height:40px}
+    .page-title{font-weight:700;margin-top:1rem;text-align:center}
+    /* Table badges */
+    .badge-PENDING{background:#fff3cd;color:#856404;padding:.35em .6em;border-radius:.375rem}
+    .badge-ACCEPTED{background:#d1e7dd;color:#0f5132;padding:.35em .6em;border-radius:.375rem}
+    .badge-ARCHIVED{background:#f8d7da;color:#842029;padding:.35em .6em;border-radius:.375rem}
+    /* Modal for viewing long fields */
+#infoModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* whole modal container */
+  align-items: center;
+  justify-content: center;
+}
+
+#infoModal .modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;  /* backdrop layer */
+}
+
+#infoModal .modal-panel {
+  position: relative;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 720px;
+  width: 94%;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  z-index: 1001;  /* ✅ above backdrop */
+}
+
+
+    /* Popup */
+    .popup-warning{position:fixed;bottom:20px;right:20px;background:#ffc107;color:#000;padding:10px 14px;border-radius:6px;display:none;z-index:3600}
+    .popup-warning.show{display:block}
+    /* Print rules: only print #printZone (table) and hide action buttons */
+@media print {
+  /* Hide everything outside printZone */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Only show printZone */
+  #printZone,
+  #printZone * {
+    visibility: visible !important;
+  }
+
+  /* Position table */
+  #printZone {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Remove scroll wrapper */
+  #printZone .table-responsive {
+    overflow: visible !important;
+    max-width: 100% !important;
+  }
+
+  /* Table formatting */
+  #employerTable {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  #employerTable th,
+  #employerTable td {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    text-align: left !important;
+    word-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  /* Hide all columns by default */
+  #employerTable th,
+  #employerTable td {
+    display: none !important;
+  }
+
+  /* ✅ Show only Profile Picture (1st), Employer Name (2nd), Status (10th) */
+  #employerTable th:nth-child(1),
+  #employerTable td:nth-child(1),
+  #employerTable th:nth-child(2),
+  #employerTable td:nth-child(2),
+  #employerTable th:nth-child(10),
+  #employerTable td:nth-child(10) {
+    display: table-cell !important;
+  }
+
+  /* Shrink profile pictures */
+  #employerTable img {
+    max-width: 80px !important;
+    max-height: 80px !important;
+  }
+}
+
+
+    .controls-row .form-control,.controls-row .form-select{min-width:150px}
+    img.company-logo{width:40px;height:40px;object-fit:cover;border-radius:50%;cursor:pointer}
+  </style>
+</head>
+<body>
+    <!-- Loader (Bootstrap replacement) -->
+  <div id="loader-wrapper" role="status" aria-live="polite">
+    <div style="text-align:center;">
+      <img src="Logo2.png" alt="logo" style="height:200px; margin-bottom:10px;">
+      <div style="font-weight:700; letter-spacing:.6px; margin-bottom:8px;">TUP Cavite Alumni Web Portal</div>
+      <div style="width:360px; margin: auto; background:#f0f2f5; border-radius:8px; padding:6px;">
+        <div id="progress-bar" class="progress-bar-custom"></div>
+      </div>
+      <div id="percentage" style="margin-top:10px; color:#6b7280;">0%</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand d-flex align-items-center" href="/Rm8Zp2Xy7-LtVf_9qR3dKp6Gh1jL5Ww4NzTyUq">
+        <img src="Logo.png" alt="Logo" class="me-2">TUPCavite Events
+      </a>
+      <div class="ms-auto d-flex gap-2 align-items-center">
+
+
+        <button class="btn btn-outline-light" onclick="location.href='/Rm8Zp2Xy7-LtVf_9qR3dKp6Gh1jL5Ww4NzTyUq'"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="container text-center mt-4">
+    <h2 class="page-title">Employer Registration List</h2>
+  </div>
+
+  <!-- Controls -->
+  <div class="container mt-3">
+    <div class="row controls-row g-2 align-items-center">
+      <div class="col-md-4 col-sm-12">
+        <input id="searchInput" class="form-control" placeholder="Search employer name…" />
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <select id="statusFilter" class="form-select">
+          <option value="ALL">All Statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="ACCEPTED">Accepted</option>
+          <option value="ARCHIVED">Archived</option>
+        </select>
+      </div>
+      <div class="col-md-2 col-sm-6">
+        <select id="pageSelect" class="form-select"></select>
+      </div>
+      <div class="col-md-3 col-sm-12 text-md-end">
+        <button id="printAcceptedBtn" class="btn btn-primary w-100"><i class="fas fa-print"></i> Print Accepted</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print title (shown during print) -->
+  <h4 id="printTitle" class="text-center mt-3 d-none">Accepted Employers</h4>
+
+  <!-- Table print zone -->
+  <div id="printZone" class="container mt-3">
+    <div class="table-responsive">
+      <table id="employerTable" class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Profile Picture</th>
+            <th>Employer Name</th>
+            <th>Business Name</th>
+            <th>Business Address</th>
+            <th>Landline No</th>
+            <th>Mobile No</th>
+            <th>Company Email</th>
+            <th>Website</th>
+            <th>User ID</th>
+            <th>Status</th>
+            <th>Submitted At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+<!-- Info modal (custom lightweight) -->
+<div id="infoModal">
+  <div class="modal-backdrop"></div>  <!-- clickable backdrop -->
+  <div class="modal-panel">
+    <h5 id="modalTitle"></h5>
+    <div id="modalContent" class="mt-2" 
+         style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word;">
+    </div>
+  </div>
+</div>
+
+  <!-- Pending Changes Modal -->
+<div id="pendingModal" class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Pending Employer Updates</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Pending</th>
+            </tr>
+          </thead>
+          <tbody id="pendingChangesTable"></tbody>
+        </table>
+        <div id="pendingLogoPreview" class="text-center"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="approvePendingBtn" class="btn btn-success">Approve</button>
+        <button id="rejectPendingBtn" class="btn btn-danger">Reject</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Popup warning -->
+  <div id="popup" class="popup-warning">⚠️ No picture available</div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Inline JS (keeps your endpoints and logic) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const tbody = document.querySelector('#employerTable tbody');
+  const pageSelect = document.getElementById('pageSelect');
+  const statusFilter = document.getElementById('statusFilter');
+  const searchInput = document.getElementById('searchInput');
+  const printAcceptedBtn = document.getElementById('printAcceptedBtn');
+  const printTitle = document.getElementById('printTitle');
+
+  const ROWS_PER_PAGE = 50;
+  let currentPage = 1, totalPages = 1, allEmployers = [];
+
+  // Print Accepted Employers
+  document.getElementById("printAcceptedBtn").addEventListener("click", () => {
+    // Show title only during print
+    const printTitle = document.getElementById("printTitle");
+    printTitle.classList.remove("d-none");
+
+    // Force filter to Accepted
+    const statusFilter = document.getElementById("statusFilter");
+    statusFilter.value = "ACCEPTED";
+    loadPage(1).then(() => {
+      window.print(); // open print dialog
+      printTitle.classList.add("d-none");
+      statusFilter.value = "ALL"; // reset filter after printing
+      loadPage(1); // reload all employers
+    });
+  });
+
+
+  function formatDateForDisplay(dateValue) {
+    if (!dateValue) return '';
+    const d = new Date(dateValue);
+    return isNaN(d.getTime()) ? dateValue : d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  }
+
+  function statusBadge(s) {
+    s = (s || 'PENDING').toUpperCase();
+    if (s === 'ACCEPTED') return `<span class="badge-ACCEPTED">ACCEPTED</span>`;
+    if (s === 'ARCHIVED') return `<span class="badge-ARCHIVED">ARCHIVED</span>`;
+    return `<span class="badge-PENDING">PENDING</span>`;
+  }
+
+  function buildPagination() {
+    pageSelect.innerHTML = '';
+    for (let i=1; i<=Math.max(1, totalPages); i++){
+      pageSelect.appendChild(new Option(`Page ${i}`, i, i===currentPage, i===currentPage));
+    }
+  }
+
+async function loadPage(page = 1) {
+  currentPage = page;
+  tbody.innerHTML = `<tr><td colspan="12">⏳ Loading...</td></tr>`;
+
+  try {
+    // ✅ Remove credentials since login is not required
+    const res = await fetch(`/api/employers/list?page=${page}&limit=${ROWS_PER_PAGE}&search=${searchInput.value || ''}`);
+    const { employers } = await res.json();
+    allEmployers = employers || [];
+
+    const statusPriority = { PENDING: 1, ACCEPTED: 2, ARCHIVED: 3 };
+    const sorted = allEmployers
+      .filter(emp => statusFilter.value === "ALL" || (emp.status || "PENDING").toUpperCase() === statusFilter.value)
+      .sort((a, b) =>
+        (statusPriority[(a.status || "PENDING").toUpperCase()] || 9) -
+        (statusPriority[(b.status || "PENDING").toUpperCase()] || 9) ||
+        new Date(b.submittedAt) - new Date(a.submittedAt)
+      );
+
+    totalPages = Math.ceil(sorted.length / ROWS_PER_PAGE) || 1;
+    buildPagination();
+
+    tbody.innerHTML = "";
+    sorted.slice((page - 1) * ROWS_PER_PAGE, page * ROWS_PER_PAGE).forEach(emp => {
+      const tr = document.createElement('tr');
+
+      const tdPic = document.createElement('td');
+tdPic.innerHTML = emp.companyLogo
+  ? `
+    <div style="display:flex;justify-content:center;align-items:center;">
+      <img 
+        src="${emp.companyLogo.startsWith('/') ? emp.companyLogo : '/uploads/companyLogos/' + emp.companyLogo}" 
+        alt="Logo"
+        class="company-logo"
+        style="width:40px;height:40px;object-fit:cover;border-radius:50%;border:1px solid black;padding:2px;cursor:pointer;"
+        onclick="window.open(this.src,'_blank')"
+      />
+    </div>
+  `
+  : `<div style="text-align:center;">No Picture</div>`;
+
+tr.appendChild(tdPic);
+
+
+      tr.innerHTML += `
+        <td>${emp.employerName || ''}</td>
+        <td><button class="btn btn-sm btn-outline-secondary view-btn" data-title="Business Name" data-value="${emp.businessName || ''}">View</button></td>
+        <td><button class="btn btn-sm btn-outline-secondary view-btn" data-title="Business Address" data-value="${emp.businessAddress || ''}">View</button></td>
+        <td><button class="btn btn-sm btn-outline-secondary view-btn" data-title="Landline Number" data-value="${emp.landlineNo || ''}">View</button></td>
+        <td class="mobile-col"><button class="btn btn-sm btn-outline-secondary view-btn" data-title="Mobile Number" data-value="${emp.mobileNo || ''}">View</button></td>
+        <td><button class="btn btn-sm btn-outline-secondary view-btn" data-title="Company Email" data-value="${emp.companyEmail || ''}">View</button></td>
+        <td><button class="btn btn-sm btn-outline-secondary view-btn" data-title="Company Website" data-value="${emp.companyWebsite || ''}">View</button></td>
+        <td>${emp.preferredUserId || ''}</td>
+        <td>${statusBadge(emp.status)}</td>
+        <td>${formatDateForDisplay(emp.submittedAt)}</td>
+<td>
+  <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-success btn-sm accept-btn" style="font-size:10px;" data-id="${emp.id}">ACCEPT</button>
+    <button class="btn btn-danger btn-sm archive-btn" style="font-size:10px;" data-id="${emp.id}">ARCHIVE</button>
+    ${
+      emp.pendingLogo || emp.pendingLandlineNo || emp.pendingMobileNo || emp.pendingCompanyEmail
+        ? `<button class="btn btn-warning btn-sm show-pending-btn" style="font-size:10px;" data-id="${emp.id}">SHOW PENDING</button>`
+        : ""
+    }
+  </div>
+</td>`;
+
+      tbody.appendChild(tr);
+    });
+
+    attachActionEvents();
+
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="12">❌ Failed to load employers</td></tr>`;
+    console.error(err);
+  }
+}
+
+
+
+  function attachActionEvents() {
+    document.querySelectorAll('.accept-btn').forEach(btn=>{
+      btn.onclick = ()=>updateStatus(btn.dataset.id,'ACCEPTED');
+    });
+    // View buttons (show info modal)
+    document.querySelectorAll('.view-btn').forEach(btn=>{
+      btn.onclick = ()=>{
+        const title = btn.dataset.title;
+        const value = btn.dataset.value || "No information provided";
+
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalContent").textContent = value;
+
+        document.getElementById("infoModal").style.display = "flex";
+      };
+    });
+
+
+// Close when clicking backdrop
+document.querySelector("#infoModal .modal-backdrop").onclick = ()=>{
+  document.getElementById("infoModal").style.display = "none";
+};
+    document.querySelectorAll('.archive-btn').forEach(btn=>{
+      btn.onclick = ()=>updateStatus(btn.dataset.id,'ARCHIVED');
+    });
+    document.querySelectorAll('.show-pending-btn').forEach(btn=>{
+      btn.onclick = ()=>showPendingModal(btn.dataset.id);
+    });
+  }
+
+  async function updateStatus(id,status){
+    await fetch(`/api/employers/${id}/status`, {
+      method:"PATCH",
+      headers:{'Content-Type':'application/json'},
+      credentials:"include",
+      body:JSON.stringify({status})
+    });
+    loadPage(currentPage);
+  }
+
+async function showPendingModal(id){
+  try {
+    // ✅ Fetch pending info
+    const res = await fetch(`/api/employers/${id}/pending`, { credentials:"include" });
+    const emp = await res.json();
+
+    const tbody = document.getElementById("pendingChangesTable");
+    tbody.innerHTML = "";
+
+    // ✅ Collect changes as messages
+    const changes = [];
+
+    if (emp.pendingLogo) {
+      changes.push("Employer wants to change their LOGO");
+    }
+    if (emp.pendingProfile.landlineNo) {
+      changes.push(`Employer wants to change Landline Number = ${emp.pendingProfile.landlineNo}`);
+    }
+    if (emp.pendingProfile.mobileNo) {
+      changes.push(`Employer wants to change Mobile Number = ${emp.pendingProfile.mobileNo}`);
+    }
+    if (emp.pendingProfile.companyEmail) {
+      changes.push(`Employer wants to change Company Email = ${emp.pendingProfile.companyEmail}`);
+    }
+
+    // ✅ Render messages
+    if (changes.length > 0) {
+      tbody.innerHTML = changes.map(c => `<tr><td colspan="3">${c}</td></tr>`).join("");
+    } else {
+      tbody.innerHTML = `<tr><td colspan="3">No pending changes</td></tr>`;
+    }
+
+    // ✅ Show logo preview if pending
+    const logoDiv = document.getElementById("pendingLogoPreview");
+    logoDiv.innerHTML = emp.pendingLogo 
+      ? `<img src="${emp.pendingLogo}" style="max-width:150px;"/>` 
+      : "";
+
+    // ✅ Approve button
+    document.getElementById("approvePendingBtn").onclick = async ()=>{
+      if (emp.pendingLogo) {
+        await fetch(`/api/employers/${id}/approve-pending`, { method:"POST", credentials:"include" });
+      }
+      if (emp.pendingProfile.landlineNo || emp.pendingProfile.mobileNo || emp.pendingProfile.companyEmail) {
+        await fetch(`/api/employers/${id}/approve-profile`, { method:"POST", credentials:"include" });
+      }
+      bootstrap.Modal.getInstance(document.getElementById("pendingModal")).hide();
+      loadPage(currentPage);
+    };
+
+    // ❌ Reject button
+    document.getElementById("rejectPendingBtn").onclick = async ()=>{
+      if (emp.pendingLogo) {
+        await fetch(`/api/employers/${id}/reject-pending`, { method:"POST", credentials:"include" });
+      }
+      if (emp.pendingProfile.landlineNo || emp.pendingProfile.mobileNo || emp.pendingProfile.companyEmail) {
+        await fetch(`/api/employers/${id}/reject-profile`, { method:"POST", credentials:"include" });
+      }
+      bootstrap.Modal.getInstance(document.getElementById("pendingModal")).hide();
+      loadPage(currentPage);
+    };
+
+    new bootstrap.Modal(document.getElementById("pendingModal")).show();
+  } catch(err){
+    console.error("❌ Failed to load pending:", err);
+  }
+}
+  // Filters & pagination
+  searchInput.addEventListener('input',()=>loadPage(1));
+  statusFilter.addEventListener('change',()=>loadPage(1));
+  pageSelect.addEventListener('change',()=>loadPage(+pageSelect.value));
+
+  loadPage();
+});
+
+
+  /*******************************
+   * Loader progress
+   *******************************/
+  document.addEventListener('DOMContentLoaded', () => {
+    let p = 0;
+    const bar = document.getElementById('progress-bar');
+    const pct = document.getElementById('percentage');
+    const wrap = document.getElementById('loader-wrapper');
+    const iv = setInterval(() => {
+      p = Math.min(100, p + Math.floor(Math.random()*6) + 2);
+      bar.style.width = p + '%';
+      pct.textContent = p + '%';
+      if (p >= 100) {
+        clearInterval(iv);
+        wrap.style.display = 'none';
+      }
+    }, 70);
+  });
+
+
+  
+</script>
+
+</body>
+</html>

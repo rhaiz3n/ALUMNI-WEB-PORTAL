@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ADMIN PAGE | TUP - Cavite</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="/Logo2.png">
+
+  <!-- Custom unified styles -->
+  <style>
+    :root {
+      --fb-blue:#1877f2;
+      --muted:#6c757d;
+      --card-bg: #ffffff;
+      --card-radius: 14px;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #bebebe;
+  color: #111827;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Transparent background logo overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('logo2.png') no-repeat center center;
+  background-size: 600px auto; /* ✅ Change size here (e.g. 150px, 400px, etc.) */
+  opacity: 0.30;               /* ✅ Adjust transparency (0 = invisible, 1 = full) */
+  pointer-events: none;        /* Keeps it unclickable */
+  z-index: -1;                 /* Puts it behind everything */
+}
+    /* Navbar */
+    .topbar {
+      background: linear-gradient(175deg, #882323 55%, #000000 60%);
+      color: white;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+    }
+    .topbar .navbar-brand { display:flex; align-items:center; gap:.6rem; }
+    .topbar .btn-outline-light { border-color: rgba(255,255,255,0.2); color:white; }
+    .topbar .btn-outline-light:hover { background: rgba(255,255,255,0.06); }
+
+    /* Layout */
+    .app-container { max-width:1200px; margin: 22px auto; padding: 0 16px; }
+    .left-card, .right-card, .feed-card { background: var(--card-bg); border-radius: var(--card-radius); box-shadow: var(--shadow); }
+
+    /* Left Sidebar */
+    .left-card { padding: 18px; margin-bottom: 18px; position: sticky; top: 70px; z-index: 1020;}
+    .shortcut-btn { border-radius: 10px; background: linear-gradient(180deg,#fff,#f7f9fb); border:1px solid #e6e9ee; padding:12px; text-align:left; display:flex; gap:12px; align-items:center; transition: transform .12s ease, box-shadow .12s ease; cursor:pointer;}
+    .shortcut-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(15,23,42,0.06); }
+
+    /* Feed */
+    .feed-card { padding: 14px; margin-bottom: 16px; position: relative;}
+.feed-card.grayscale {
+  filter: grayscale(100%);
+  opacity: 1;             /* fully opaque */
+  transition: all 0.3s ease;
+  pointer-events: none;   /* optional: prevent clicks on closed posts */
+}
+
+    .feed-header { display:flex; gap:12px; align-items:center; }
+    .avatar { width:50px; height:50px; border-radius:50%; object-fit:cover; border: 3px solid #c9c9c9; box-shadow:0 2px 8px rgba(15,23,42,0.06); }
+    .feed-title { font-weight:600; font-size:15px; }
+    .feed-date { color:var(--muted); font-size:12px; }
+    .feed-image { width:100%; border-radius:10px; margin-top:12px; max-height:420px; object-fit:cover; border: 3px solid #b9b9b9;}
+    .feed-meta { display:flex; gap:12px; margin-top:10px; color:var(--muted); font-size:13px; align-items:center; }
+
+    /* Right Sidebar */
+    .right-card { padding:14px; margin-bottom: 18px; }
+
+
+    .inbox-panel {
+      display: none;             /* hidden by default */
+      position: absolute;
+      top: 60px;                 /* adjust depending on navbar height */
+      right: 10px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+
+    /* When .show is added, make it visible */
+    .inbox-panel.show {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width:991px) {
+      .app-container { padding: 0 12px; }
+      .left-column { display:none; }
+      .right-column { display:none; }
+    }
+    .is-invalid {
+      border: 2px solid red !important;
+    }
+    .modal-content {
+      background-color: #ffffff; /* light gray */
+      border-color: 5px #000000;
+    }
+
+    .text-justify {
+      text-align: justify;
+    }
+
+    .delete-btn-small {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 14px;
+      background: rgba(255,0,0,0.1);
+      color: red;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .delete-btn-small:hover {
+      background: red;
+      color: #fff;
+    }
+    /* Ensure offcanvas slides above navbar */
+    .offcanvas {
+      z-index: 2000 !important;
+    }
+
+    /* Keep navbar always on top of feed but under modals */
+    .navbar.topbar {
+      z-index: 1050 !important;
+    }
+
+    /* Boost modals above offcanvas if needed */
+    .modal {
+      z-index: 3000 !important;
+    }
+.small-muted {
+  color: #6c757d;
+  font-size: 0.9rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.announcement-title {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.no-break {
+  white-space: nowrap;   /* prevents the date from breaking */
+  flex-shrink: 0;        /* prevents date from getting squeezed */
+}
+ .modal-backdrop.show {
+  background-color: rgba(0, 0, 0, 0.451) !important;
+}
+  body.modal-open { overflow: auto !important; padding-right: 0 !important; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+<nav class="navbar topbar">
+  <div class="container d-flex align-items-center">
+    <a class="navbar-brand text-white me-3" href="/Rm8Zp2Xy7-LtVf_9qR3dKp6Gh1jL5Ww4NzTyUq">
+      <img src="Logo2.png" alt="Logo" style="height:34px; border-radius:6px;">
+      <span style="font-weight:600;">TUP Cavite — Admin</span>
+    </a>
+
+    <!-- Search + Filter Buttons -->
+    <div class="d-flex flex-grow-1 align-items-center" style="max-width: 600px;">
+      <input id="feedSearch" class="form-control me-2" type="search" placeholder="🔍 Search events or careers..." oninput="filterFeed()">
+      
+      <div class="btn-group" role="group" aria-label="Feed Filters">
+<button class="btn btn-outline-primary btn-sm active" id="filterAll" 
+        style="background-color: #cce5ff; border-color: #007bff; color: #004085;">
+  ALL
+</button>
+
+<button class="btn btn-outline-success btn-sm" id="filterActive" 
+        style="background-color: #d4edda; border-color: #28a745; color: #155724;">
+  ACTIVE
+</button>
+
+<button class="btn btn-outline-danger btn-sm" id="filterClosed" 
+        style="background-color: #f8d7da; border-color: #dc3545; color: #721c24;">
+  EXPIRED
+</button>
+
+      </div>
+    </div>
+
+    <button class="btn btn-danger btn-sm d-none ms-2" 
+        id="deleteClosedBtn" 
+        onclick="deleteAllClosed()" 
+        style="background-color: #f8d7da; border-color: #dc3545; color: #721c24;">
+  🗑 Delete All EXPIRED
+</button>
+
+
+<!-- ☰ Menu Button (mobile only) -->
+<button class="btn btn-light d-lg-none ms-auto" 
+        type="button" 
+        data-bs-toggle="offcanvas" 
+        data-bs-target="#adminOffcanvas" 
+        aria-controls="adminOffcanvas">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+
+
+    <div class="d-flex align-items-center ms-3 gap-2">
+      <button id="notificationToggle" class="btn btn-outline-light position-relative">
+        <i class="fas fa-bell"></i>
+        <span id="inboxBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">0</span>
+      </button>
+      <button id="signOutBtn" class="btn btn-light btn-sm text-primary">Sign out</button>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+<!-- 📱 Offcanvas Sidebar (Mobile Only) -->
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="adminOffcanvas" aria-labelledby="adminOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="adminOffcanvasLabel">Admin Settings</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div class="d-grid gap-2">
+      <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalEvent">
+        <i class="fa-solid fa-calendar-days fa-lg" style="color:#0b5ed7;"></i>
+        <div><strong>Post Event</strong><div class="small text-muted">Create new event</div></div>
+      </div>
+
+      <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalCareer">
+        <i class="fa-solid fa-briefcase fa-lg" style="color:#198754;"></i>
+        <div><strong>Post Career</strong><div class="small text-muted">New job opportunity</div></div>
+      </div>
+
+      <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalGallery">
+        <i class="fa-solid fa-images fa-lg" style="color:#d63384;"></i>
+        <div><strong>Gallery</strong><div class="small text-muted">Upload images</div></div>
+      </div>
+
+      <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalID">
+        <i class="fa-solid fa-id-card fa-lg" style="color:#6c757d;"></i>
+        <div><strong>ID Announcement</strong><div class="small text-muted">Post ID info</div></div>
+      </div>
+
+      <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalApps">
+        <i class="fa-solid fa-list fa-lg" style="color:#ffc107;"></i>
+        <div><strong>Applications</strong><div class="small text-muted">Career applicants</div></div>
+      </div>
+
+      <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalGcash">
+        <i class="fa-solid fa-credit-card fa-lg" style="color:#0dcaf0;"></i>
+        <div><strong>Upload E-Payment QR Code</strong><div class="small text-muted">Upload QR</div></div>
+      </div>
+    </div>
+
+    <hr class="my-3">
+
+    <div class="small fw-bold text-muted mb-2">Quick Links</div>
+    <ul class="list-unstyled">
+      <li><a href="/Lv9Xq2Rm7-PtVf_5bR3dKp8Gh1jL4Wz6NyTyUq" class="text-decoration-none d-block py-1">Alumni Database</a></li>
+      <li><a href="/Tr6Qm9Xp2-LvVf_7bR4dKp8Gh1jL5Wq3NzTyUw" class="text-decoration-none d-block py-1">Jobs Response</a></li>
+      <li><a href="/Hj7Qm9Xp2-LvVf_8bR5dKp3Gh1jL6Wq4NyTyUz" class="text-decoration-none d-block py-1">Registered Alumni</a></li>
+      <li><a href="/Xr5Qm8Lp2-ZyVf_7bR9dKp3Gh1jL6Wt4NzTyUq" class="text-decoration-none d-block py-1">ID Request</a></li>
+      <li><a href="/Zm3Lp7Qx9-YrVf_2bR5dKp8Gh1jL6Wq4NtTyUw" class="text-decoration-none d-block py-1">Event Registration</a></li>
+      <li><a href="/Nz7Lp3Qm9-YtVf_4bR6dKp2Gh1jL5Wq8XrTyUx" class="text-decoration-none d-block py-1">Company Registered</a></li>
+    </ul>
+  </div>
+</div>
+
+  <!-- Layout -->
+  <div class="app-container">
+    <div class="row gx-4">
+
+      <!-- Left Sidebar -->
+      <div class="col-lg-3 left-column">
+        <div class="left-card">
+          <div class="d-grid gap-2">
+            <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalEvent"><i class="fa-solid fa-calendar-days fa-lg" style="color:#0b5ed7;"></i><div><strong>Post Event</strong><div class="small" style="color:var(--muted)">Create new event</div></div></div>
+            <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalCareer"><i class="fa-solid fa-briefcase fa-lg" style="color:#198754;"></i><div><strong>Post Career</strong><div class="small" style="color:var(--muted)">New job opportunity</div></div></div>
+            <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalGallery"><i class="fa-solid fa-images fa-lg" style="color:#d63384;"></i><div><strong>Gallery</strong><div class="small" style="color:var(--muted)">Upload images</div></div></div>
+            <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalID"><i class="fa-solid fa-id-card fa-lg" style="color:#6c757d;"></i><div><strong>ID Announcement</strong><div class="small" style="color:var(--muted); text-align: justify;">Post ID info</div></div></div>
+            <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalApps"><i class="fa-solid fa-list fa-lg" style="color:#ffc107;"></i><div><strong>Applications</strong><div class="small" style="color:var(--muted)">Career applicants</div></div></div>
+            <div class="shortcut-btn" data-bs-toggle="modal" data-bs-target="#modalGcash"><i class="fa-solid fa-credit-card fa-lg" style="color:#0dcaf0;"></i><div><strong>Upload E-Payment QR Code</strong><div class="small" style="color:var(--muted)">Upload QR</div></div></div>
+          </div>
+
+          <hr style="margin:14px 0;border-color:#eef2f6;">
+          <div class="small" style="color:var(--muted);">Quick Links</div>
+          <ul class="list-unstyled mt-2">
+            <li><a href="/Lv9Xq2Rm7-PtVf_5bR3dKp8Gh1jL4Wz6NyTyUq" class="text-decoration-none">Alumni Database</a></li>
+            <li><a href="/Tr6Qm9Xp2-LvVf_7bR4dKp8Gh1jL5Wq3NzTyUw" class="text-decoration-none">Jobs Response</a></li>
+            <li><a href="/Hj7Qm9Xp2-LvVf_8bR5dKp3Gh1jL6Wq4NyTyUz" class="text-decoration-none">Registered Alumni</a></li>
+            <li><a href="/Xr5Qm8Lp2-ZyVf_7bR9dKp3Gh1jL6Wt4NzTyUq" class="text-decoration-none">ID Request</a></li>
+            <li><a href="/Zm3Lp7Qx9-YrVf_2bR5dKp8Gh1jL6Wq4NtTyUw" class="text-decoration-none">Event Registration</a></li>
+            <li><a href="/Nz7Lp3Qm9-YtVf_4bR6dKp2Gh1jL5Wq8XrTyUx" class="text-decoration-none">Company Registered</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Center Feed -->
+      <div class="col-lg-6">
+        <div id="feed">
+          
+          <!-- feed cards go here -->
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+<div class="col-lg-3 right-column">
+  <div class="right-card mb-3">
+    <div style="font-weight:700; margin-bottom:8px;">ID Announcements</div>
+    <div id="idAnnouncementList" class="small-muted" style="word-break: break-word;">Loading...</div>
+  </div>
+
+  <div class="right-card mb-3">
+    <div style="font-weight:700; margin-bottom:8px;">Event Announcements</div>
+    <div id="eventList" class="small-muted" style="word-break: break-word;">Loading...</div>
+  </div>
+
+  <div class="right-card">
+    <div style="font-weight:700; margin-bottom:8px;">Career Opportunities</div>
+    <div id="careerList" class="small-muted" style="word-break: break-word;">Loading...</div>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Inbox Panel -->
+  <div id="inboxPanel" class="right-card" 
+      style="position:fixed; right:20px; top:70px; width:300px; z-index:1050; display:none; background:white; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2); padding:10px;">
+    
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div style="font-weight:700;">ADMIN INBOX</div>
+      <button type="button" class="btn-close" id="closeInboxPanel" aria-label="Close"></button>
+    </div>
+
+    <div id="inboxContentList" style="max-height:400px; overflow:auto;"></div>
+  </div>
+
+
+  <!-- Toast wrapper -->
+  <div id="toastWrapper" style="position: fixed; top: 16px; right: 16px; z-index: 13000;"></div>
+
+<!-- =================== MODALS =================== -->
+
+
+<!-- Event Modal -->
+<div class="modal fade" id="modalEvent" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content" style="border:5px solid black; border-radius:10px;">
+      <form id="eventForm" enctype="multipart/form-data" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Post Event</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label">Event Title</label>
+          <select id="title" name="title" class="form-select" required>
+            <option value="">-- Choose Event --</option>
+            <option value="HOMECOMING EVENT">HOME-COMING EVENT</option>
+            <option value="MENSBASKETBALL">MEN'S BASKETBALL</option>
+            <option value="Other">OTHER SPORT EVENT</option>
+          </select>
+
+          <input type="text" class="form-control mt-2 d-none"
+                 id="eventTitleOther"
+                 placeholder="Enter custom event title"
+                 disabled>
+
+          <label class="form-label mt-2">Event Schedule</label>
+          <input class="form-control" type="datetime-local" id="eventDateTime" name="eventDateTime" required>
+
+          <label class="form-label mt-2">Upload Image</label>
+          <input class="form-control" type="file" id="eventImage" name="image" accept="image/*" required>
+
+          <label class="form-label mt-2">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Career Modal with black border -->
+<div class="modal fade" id="modalCareer" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content" style="border: 5px solid black; border-radius: 10px;">
+      <form id="careerForm" enctype="multipart/form-data" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Post Career</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label">Career Type</label>
+          <select id="careerType" name="title" class="form-select" required>
+            <option value="">-- Select Career --</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Mechanic">Mechanic</option>
+            <option value="Education">Education</option>
+            <option value="Software Developer">Software Developer</option>
+            <option value="Network Engineer">Network Engineer</option>
+            <option value="Telecommunications Engineer">Telecommunications Engineer</option>
+            <option value="Electrical Engineer">Electrical Engineer</option>
+            <option value="Maintenance Engineer / Technician">Maintenance Engineer / Technician</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="text" class="form-control mt-2 d-none" id="careerTitleOther" placeholder="Enter custom career type">
+
+          <label class="form-label mt-2">Company Name</label>
+          <input class="form-control" type="text" id="careerLink" name="link" placeholder="Company Name" required>
+
+          <label class="form-label mt-2">Upload Image</label>
+          <input class="form-control" type="file" id="careerImage" name="image" accept="image/*" required>
+
+          <label class="form-label mt-2">Description</label>
+          <textarea class="form-control" id="careerDesc" name="description" rows="3" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Gallery Modal -->
+<div class="modal fade" id="modalGallery" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content" 
+         style="border:5px solid #000; border-radius:8px;">
+      <div class="modal-header">
+        <h5 class="modal-title">Gallery Posting “Max 25 Pictures per post”</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadForm" class="mb-3" enctype="multipart/form-data" novalidate>
+          <label class="form-label">Select Images</label>
+          <input class="form-control" type="file" name="images" multiple accept="image/*" required>
+          <div class="mt-2 d-flex justify-content-end">
+            <button class="btn btn-primary" type="submit">Upload Images</button>
+          </div>
+        </form>
+        <div id="galleryGrid" class="row g-2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ID Announcement Modal -->
+<div class="modal fade no-overlay" id="modalID" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content" 
+         style="background-color:#ffffff !important;
+                border:5px solid #000;
+                border-radius:8px;
+                box-shadow:0 2px 10px rgba(0,0,0,0.15);">
+      <form id="idPostForm" class="modal-form" novalidate>
+        <div class="modal-header" style="background-color:#eeeeee;border:none;">
+          <h5 class="modal-title">Post Announcement</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" style="color:#333;">
+          <label class="form-label">Title</label>
+          <input class="form-control" name="title" required>
+
+          <label class="form-label mt-2">Description</label>
+          <textarea class="form-control" name="description" rows="4" required></textarea>
+
+          <div id="idPostResult" class="mt-2"></div>
+        </div>
+
+        <div class="modal-footer" style="background-color:#eeeeee;border:none;">
+          <button type="submit" class="btn btn-warning">📩 Post Announcement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ Responsive Admin Applications Modal -->
+<div class="modal fade" id="modalApps" tabindex="-1" aria-labelledby="modalAppsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content" style="border: 5px solid black; border-radius: 10px;">
+
+      <!-- Header -->
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="modalAppsLabel">Career Applications</h5>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm" onclick="printAdminApplications()">🖨️ Print</button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+
+        <!-- 📅 Month filter -->
+        <div class="mb-3 d-flex flex-wrap align-items-center gap-2">
+          <label for="adminMonthFilter" class="fw-bold">📅 Select Month:</label>
+          <input type="month" id="adminMonthFilter" class="form-control" style="max-width:200px;">
+          <button class="btn btn-sm btn-primary" onclick="filterAdminApplicantsByMonth()">Filter</button>
+          <button class="btn btn-sm btn-secondary" onclick="resetAdminApplicantsFilter()">Reset</button>
+        </div>
+
+        <!-- Responsive Table -->
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle" id="adminApplicationsTable">
+            <thead class="table-light">
+              <tr>
+                <th>Full Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Position</th>
+                <th>Resume</th>
+                <th>Submitted At</th>
+              </tr>
+            </thead>
+            <tbody id="adminApplicationsTableBody">
+              <tr>
+                <td>Jane Doe</td>
+                <td>555-1234</td>
+                <td>jane@example.com</td>
+                <td>Marketing</td>
+                <td><button class="btn btn-sm btn-outline-primary">View Resume</button></td>
+                <td>2025-09-22</td>
+              </tr>
+              <tr>
+                <td>John Smith</td>
+                <td>555-5678</td>
+                <td>john@example.com</td>
+                <td>Engineering</td>
+                <td><button class="btn btn-sm btn-outline-primary">View Resume</button></td>
+                <td>2025-10-04</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ✅ GCash Modal with black border -->
+<div class="modal fade" id="modalGcash" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content" style="border: 5px solid black; border-radius: 10px;">
+      <div class="modal-header">
+        <h5 class="modal-title">Upload E-Payment QR Code</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <button class="btn btn-outline-primary mb-2" onclick="toggleEdit()">Upload GCash QR Code</button>
+        <div id="editSection" style="display:none;">
+          <input type="file" id="gcashUpload" accept="image/*" class="form-control mb-2" required>
+          <div class="d-flex gap-2 justify-content-center">
+            <button class="btn btn-success" onclick="saveImage()">Save</button>
+            <button class="btn btn-secondary" onclick="closeEdit()">Close</button>
+          </div>
+          <div id="previewBox" class="mt-2">No QR uploaded</div>
+        </div>
+        <div class="mt-3">
+          <button id="disableGcashBtn" class="btn btn-danger" onclick="toggleGcash(this)">Disable User GCash Button</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 2000;"></div>
+
+<!-- CONFIRM modal (custom) -->
+<div id="confirmModal" class="d-none">
+
+  <!-- socket.io -->
+
+
+  <script>
+
+    
+// ✅ Create and store one modal instance per modal
+let eventModal = new bootstrap.Modal(document.getElementById("modalEvent"));
+let careerModal = new bootstrap.Modal(document.getElementById("modalCareer"));
+let galleryModal = new bootstrap.Modal(document.getElementById("modalGallery"));
+let idModal = new bootstrap.Modal(document.getElementById("modalID"));
+let appsModal = new bootstrap.Modal(document.getElementById("modalApps"));
+let gcashModal = new bootstrap.Modal(document.getElementById("modalGcash"));
+
+// ✅ Ensure only one modal opens at a time
+document.addEventListener("show.bs.modal", function (event) {
+  const openModal = document.querySelector(".modal.show");
+  if (openModal && openModal !== event.target) {
+    bootstrap.Modal.getInstance(openModal)?.hide();
+  }
+});
+
+
+
+  // --- Helper: toast notifications (small custom) ---
+function showToast(message, type = 'info') {
+  // types: info, success, error, warning
+  let container = document.getElementById('toast-container');
+
+  // ✅ Create container if it doesn't exist
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    container.style.position = 'fixed';
+    container.style.top = '20px';
+    container.style.right = '20px';
+    container.style.zIndex = '2000';
+    container.style.display = 'flex';
+    container.style.flexDirection = 'column';
+    container.style.alignItems = 'flex-end';
+    document.body.appendChild(container);
+  }
+
+  // ✅ Create toast element
+  const div = document.createElement('div');
+  div.className =
+    'alert alert-' +
+    (type === 'error'
+      ? 'danger'
+      : type === 'warning'
+      ? 'warning'
+      : type === 'success'
+      ? 'success'
+      : 'info');
+  div.textContent = message;
+
+  // ✅ Style + animation
+  div.style.minWidth = '240px';
+  div.style.marginTop = '8px';
+  div.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+  div.style.opacity = '0';
+  div.style.transition = 'opacity 0.3s ease';
+
+  container.appendChild(div);
+
+  // ✅ Fade in
+  requestAnimationFrame(() => (div.style.opacity = '1'));
+
+  // ✅ Auto remove with fade-out
+  setTimeout(() => {
+    div.style.opacity = '0';
+    setTimeout(() => div.remove(), 300);
+  }, 4000);
+}
+
+
+function showConfirm(message, onConfirm) {
+  const overlay = document.createElement('div');
+  overlay.style.position = 'fixed';
+  overlay.style.left = 0;
+  overlay.style.top = 0;
+  overlay.style.right = 0;
+  overlay.style.bottom = 0;
+  overlay.style.background = 'rgba(0,0,0,0.5)';
+  overlay.style.zIndex = 9999; // higher than Bootstrap modal
+  overlay.style.display = 'flex';
+  overlay.style.alignItems = 'center';
+  overlay.style.justifyContent = 'center';
+
+  const box = document.createElement('div');
+  box.className = 'bg-white p-4 rounded shadow';
+  box.style.maxWidth = '420px';
+  box.style.width = '90%';
+  box.style.textAlign = 'center';
+  box.innerHTML = `<p class="mb-3">${message}</p>`;
+
+  const yes = document.createElement('button');
+  yes.className = 'btn btn-danger me-2';
+  yes.innerText = 'Yes';
+  const no = document.createElement('button');
+  no.className = 'btn btn-secondary';
+  no.innerText = 'No';
+
+  box.appendChild(yes);
+  box.appendChild(no);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+
+  yes.onclick = () => { overlay.remove(); onConfirm(); };
+  no.onclick = () => overlay.remove();
+}
+
+document.getElementById('signOutBtn').addEventListener('click', async () => {
+  try {
+    await fetch('/logout', { method: 'POST' });
+    sessionStorage.clear();
+    localStorage.removeItem('employerId');
+    window.location.replace('/');
+  } catch (err) {
+    console.error('Logout failed', err);
+  }
+});
+
+  // --- Parse flexible datetime strings into a Date (robust) ---
+  function parseFlexibleDateTime(input) {
+    if (!input && input !== 0) return null;
+    if (input instanceof Date) return isNaN(input.getTime()) ? null : input;
+    if (typeof input === 'number' || /^\d+$/.test(String(input).trim())) {
+      const n = Number(input);
+      const d = new Date(n);
+      if (!isNaN(d.getTime())) return d;
+    }
+    const s = String(input).trim();
+    // ISO-like
+    const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?Z?$/);
+    if (iso) {
+      const [, yy, mm, dd, hh, mi, ss='0'] = iso;
+      return new Date(Number(yy), Number(mm)-1, Number(dd), Number(hh), Number(mi), Number(ss));
+    }
+    // mysql datetime
+    const my = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (my) { const [, yy, mm, dd, hh, mi, ss='0'] = my; return new Date(Number(yy), Number(mm)-1, Number(dd), Number(hh), Number(mi), Number(ss)); }
+    // fallback
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+let fullFeed = []; // store all posts globally
+
+// --- LOAD FEED (events + careers) ---
+async function loadFeed() {
+  const container = document.getElementById('feed');
+
+  try {
+    const [eventsRes, careersRes] = await Promise.all([
+      fetch('/api/events'),
+      fetch('/api/careers/all')
+    ]);
+
+    if (!eventsRes.ok || !careersRes.ok) throw new Error('Failed to fetch feed data');
+
+    const { events = [] } = await eventsRes.json();
+    const { careers = [] } = await careersRes.json();
+
+    const formattedEvents = events.map(e => ({ ...e, type: 'Event' }));
+    const formattedCareers = careers.map(c => ({ ...c, type: 'Career' }));
+
+    fullFeed = [...formattedEvents, ...formattedCareers]
+      .sort((a, b) => new Date(b.datePosted) - new Date(a.datePosted));
+
+    renderFeed("ALL");
+  } catch (err) {
+    console.error('❌ Failed to load feed:', err);
+
+    if (!fullFeed.length) {
+      container.innerHTML =
+        '<div class="text-center py-5 text-danger">⚠️ Failed to load feed.</div>';
+    } else {
+      showToast("❌ Failed to refresh feed", "error");
+    }
+  }
+}
+
+
+function renderFeed(filterType = "ALL") {
+  const container = document.getElementById('feed');
+  const deleteClosedBtn = document.getElementById('deleteClosedBtn');
+
+  if (!fullFeed.length) {
+    container.innerHTML = '<div class="text-center py-5 text-muted"></div>';
+    return;
+  }
+
+  const now = Date.now();
+
+  // --- Compute deadlines dynamically ---
+  const sortedFeed = fullFeed.map(post => {
+    let deadlineMs = null;
+    let isClosed = false;
+
+    if (post.type === 'Career') {
+      const posted = parseFlexibleDateTime(post.datePosted) || new Date();
+      const deadlineDate = new Date(posted.getTime() + 5 * 24 * 60 * 60 * 1000); // 5 days
+      deadlineMs = deadlineDate.getTime();
+      isClosed = deadlineMs < now;
+    } else if (post.type === 'Event') {
+      let deadlineDate = null;
+
+      if (post.eventDateTime) {
+        // Handle both "YYYY-MM-DDTHH:mm:ss" and "YYYY-MM-DDTHH:mm:ssZ"
+        const dateStr = post.eventDateTime.endsWith('Z')
+          ? post.eventDateTime
+          : post.eventDateTime + 'Z'; // assume UTC if no timezone
+        deadlineDate = new Date(dateStr);
+      }
+
+      if (!deadlineDate || isNaN(deadlineDate)) {
+        deadlineDate = parseFlexibleDateTime(post.datePosted);
+      }
+
+      deadlineMs = deadlineDate ? deadlineDate.getTime() : null;
+      isClosed = deadlineMs && deadlineMs < now;
+    }
+
+    return { ...post, isClosed, deadlineMs };
+  }).sort((a, b) => a.isClosed - b.isClosed || new Date(b.datePosted) - new Date(a.datePosted));
+
+  // --- Render cards ---
+  const cards = sortedFeed.map((post, index) => {
+    if (filterType === "ACTIVE" && post.isClosed) return "";
+    if (filterType === "CLOSED" && !post.isClosed) return "";
+
+    const title = (post.title || '').toUpperCase();
+    const desc = post.description || '';
+    const imgSrc = post.image || '';
+    const extraInfo = post.type === 'Event'
+      ? `🎉 Event: ${post.title === 'Other' && post.customTitle ? post.customTitle : post.title}`
+      : `🏢 Company: ${post.link || 'N/A'}`;
+
+    const statusBadge = `<span class="badge ms-2 ${post.isClosed ? 'bg-danger' : 'bg-success'}">
+      ${post.isClosed ? 'CLOSED' : 'ACTIVE'}
+    </span>`;
+
+    const viewsInfo = post.type === 'Career'
+      ? `<div class="mt-2 fw-bold text-dark" style="font-size:1rem; text-align:left;">
+          👤 ${post.viewCount || 0} views
+        </div>`
+      : '';
+
+    // Countdown block always visible if deadlineMs exists
+    const countdownBlock = post.deadlineMs
+      ? `<div class="text-end mt-2">
+          ⏳ <span class="countdown" data-time="${post.deadlineMs}" id="countdown-${index}"></span>
+        </div>`
+      : '';
+
+return `
+  <div class="feed-card ${post.isClosed ? 'grayscale' : ''}" id="post-${post.type}-${post.id}" style="position: relative;">
+    <div class="feed-header">
+      <img src="Logo2.png" alt="avatar" class="avatar">
+      <div>
+        <div class="feed-title">
+          TUP Cavite Alumni Association
+          <span class="badge ${post.type === 'Event' ? 'bg-primary' : 'bg-success'} ms-2">${post.type}</span>
+          ${statusBadge}
+        </div>
+        <div class="feed-date">Posted: ${new Date(post.datePosted).toLocaleString()}</div>
+      </div>
+    </div>
+
+    ${imgSrc ? `<img src="${imgSrc}" class="feed-image" alt="post image" loading="lazy">` : ''}
+
+    <div class="feed-content">
+      <p style="word-break: break-word; overflow-wrap: anywhere;"><strong>${title}</strong></p>
+      <p class="small-muted text-justify" 
+         style="white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; text-align: justify;">
+         ${desc}
+      </p>
+      <div class="feed-meta" 
+           style="word-break: break-word; overflow-wrap: anywhere; text-align: justify;">
+        <span>${extraInfo}</span>
+      </div>
+      ${countdownBlock}
+      ${viewsInfo}
+    </div>
+
+    <button class="btn delete-btn-small position-absolute" 
+            style="top:10px; right:10px; filter: none; opacity: 1; pointer-events: auto;"
+            onclick="deletePost('${post.type}', ${post.id})">✖</button>
+  </div>
+`;
+
+
+  }).join('');
+
+  container.innerHTML = cards || '<div class="text-center py-5 text-muted">No posts in this view.</div>';
+  deleteClosedBtn.classList.toggle('d-none', filterType !== "CLOSED");
+
+  // --- Start countdown updates ---
+  updateCountdowns();
+}
+
+// ✅ Timer updater for countdowns
+function updateCountdowns() {
+  const countdownEls = document.querySelectorAll('.countdown');
+
+  function refresh() {
+    const now = Date.now();
+    countdownEls.forEach(el => {
+      const target = parseInt(el.getAttribute('data-time'), 10);
+      if (!target) return;
+
+      const diff = target - now;
+      if (diff <= 0) {
+        el.textContent = 'EXPIRED';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      el.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+    });
+  }
+
+  refresh();
+  clearInterval(window.__countdownInterval);
+  window.__countdownInterval = setInterval(refresh, 1000);
+}
+
+
+// --- DELETE ALL CLOSED ---
+function deleteAllClosed() {
+  const closedCards = document.querySelectorAll('.feed-card.grayscale');
+  closedCards.forEach(card => {
+    const [ , type, id ] = card.id.split('-');
+    deletePost(type, id);
+  });
+}
+
+// --- FILTER BUTTONS ---
+document.getElementById('filterAll').addEventListener('click', () => renderFeed("ALL"));
+document.getElementById('filterActive').addEventListener('click', () => renderFeed("ACTIVE"));
+document.getElementById('filterClosed').addEventListener('click', () => renderFeed("CLOSED"));
+
+  // --- Delete post (Event or Career) ---
+async function deletePost(type, id) {
+  showConfirm('❗Are you sure you want to remove this post from the feed?', async () => {
+    try {
+      const url = type === 'Event' 
+        ? `/api/events/${id}/soft-delete` 
+        : `/api/careers/${id}/soft-delete`; // similar patch route for careers
+
+      const res = await fetch(url, { method: 'PATCH' });
+      if (!res.ok) throw new Error('Delete failed');
+
+      // Remove only from DOM
+      document.getElementById(`post-${type}-${id}`)?.remove();
+      showToast('✅ Post removed from feed', 'success');
+    } catch (err) {
+      console.error('Delete error:', err);
+      showToast('❌ Failed to remove post', 'error');
+    }
+  });
+}
+
+
+  // --- GALLERY: load, upload, delete ---
+  async function loadGallery(containerEl = document.getElementById('galleryGrid')) {
+    containerEl.innerHTML = '<div class="col-12 text-center text-muted py-3">Loading gallery...</div>';
+    try {
+      const res = await fetch('/api/gallery');
+      if (!res.ok) throw new Error('Gallery fetch failed');
+      const { items = [] } = await res.json();
+      if (!items.length) {
+        containerEl.innerHTML = '<div class="col-12 text-center text-muted py-3">No images</div>';
+        return;
+      }
+      containerEl.innerHTML = items.map(it => `
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card gallery-thumb">
+            <img src="${it.image}" class="card-img-top" alt="gallery">
+            <div class="card-body p-2 d-flex justify-content-between align-items-center">
+              <small class="text-muted">${new Date(it.datePosted).toLocaleDateString()}</small>
+              <button class="btn btn-sm btn-outline-danger" onclick="deleteImage(${it.id})">🗑</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      console.error('Gallery load error:', err);
+      containerEl.innerHTML = '<div class="col-12 text-center text-danger py-3">Failed to load gallery</div>';
+    }
+  }
+
+  async function deleteImage(id) {
+    showConfirm('Delete this image?', async () => {
+      try {
+        const res = await fetch(`/api/gallery/${id}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Delete failed');
+        showToast('✅ Image deleted', 'success');
+        loadGallery();
+      } catch (err) {
+        console.error('Delete image error:', err);
+        showToast('❌ Failed to delete image', 'error');
+      }
+    });
+  }
+
+  // upload form
+  document.getElementById('uploadForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const input = this.elements['images'];
+    if (!input || !input.files.length) { showToast('Select images first', 'warning'); return; }
+    const fd = new FormData();
+    for (const f of input.files) fd.append('images', f);
+    try {
+      const res = await fetch('/api/gallery/add-multiple', { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Upload failed');
+      showToast('✅ Images uploaded', 'success');
+      this.reset();
+      loadGallery();
+    } catch (err) {
+      console.error('Upload error:', err);
+      showToast('❌ Upload failed', 'error');
+    }
+  });
+
+  // --- ID Announcements: load & post & delete ---
+  async function loadIdAnnouncements() {
+    const container = document.getElementById('idAnnouncementList');
+    container.innerHTML = 'Loading...';
+    try {
+      const res = await fetch('/api/admin/id-announcements');
+      if (!res.ok) throw new Error('fetch failed');
+      const { announcements = [] } = await res.json();
+      if (!announcements.length) { container.innerHTML = '<div class="text-muted">No announcements</div>'; return; }
+container.innerHTML = announcements.map(a => `
+  <div class="mb-2 p-2 border rounded">
+    <div class="d-flex justify-content-between align-items-start">
+      <strong class="announcement-title">${a.title}</strong>
+      <small class="text-muted no-break">${new Date(a.datePosted).toLocaleDateString()}</small>
+    </div>
+    <div class="small-muted mt-1">${a.description}</div>
+    <div class="mt-2 text-end">
+      <button class="btn btn-sm btn-outline-danger" onclick="deleteAnnouncement(${a.id})">🗑 Delete</button>
+    </div>
+  </div>
+`).join('');
+
+    } catch (err) {
+      console.error('Announcements load error:', err);
+      container.innerHTML = '<div class="text-danger">Failed to load</div>';
+    }
+  }
+
+  async function deleteAnnouncement(id) {
+    showConfirm('Delete this announcement?', async () => {
+      try {
+        const res = await fetch(`/api/admin/id-announcement/${id}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Delete failed');
+        showToast('✅ Deleted', 'success');
+        loadIdAnnouncements();
+      } catch (err) {
+        console.error('Delete announcement error:', err);
+        showToast('❌ Failed to delete', 'error');
+      }
+    });
+  }
+
+document.getElementById('idPostForm')?.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const form = this;
+
+  // Validate form
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated");
+    return;
+  }
+
+  // Prepare form data
+  const data = Object.fromEntries(new FormData(form).entries());
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalText = submitBtn.textContent;
+
+  // Disable submit while posting
+  submitBtn.textContent = 'Posting...';
+  submitBtn.disabled = true;
+
+  try {
+    const res = await fetch('/api/admin/id-announcement', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Failed to post');
+
+    // ✅ Show success message but keep modal open
+    document.getElementById('idPostResult').textContent = '✅ Posted!';
+    showToast('✅ Announcement posted', 'success');
+
+    // Optionally clear the form fields but don't close the modal
+    form.reset();
+    form.classList.remove("was-validated");
+
+    // Reload announcements in background
+    loadIdAnnouncements();
+
+  } catch (err) {
+    console.error('❌ ID post error:', err);
+    document.getElementById('idPostResult').textContent = '❌ Error posting';
+    showToast('❌ Failed to post announcement', 'error');
+  } finally {
+    // Re-enable submit button
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+
+    // Keep the "✅ Posted!" text for a bit longer (optional)
+    setTimeout(() => {
+      document.getElementById('idPostResult').textContent = '';
+    }, 3000);
+  }
+});
+
+
+
+
+
+  // --- Events & Careers load (summaries on right side) ---
+  async function loadEvents() {
+    const container = document.getElementById('eventList');
+    try {
+      const res = await fetch('/api/events');
+      if (!res.ok) throw new Error('fetch failed');
+      const { events = [] } = await res.json();
+      container.innerHTML = events.length ? events.map(e => `<div class="mb-2"><strong>${e.title}</strong><div class="small-muted">${new Date(e.datePosted).toLocaleDateString()}</div></div>`).join('') : '<div class="text-muted">No events</div>';
+    } catch {
+      container.innerHTML = '<div class="text-danger">Failed to load events</div>';
+    }
+  }
+
+  async function loadCareers() {
+    const container = document.getElementById('careerList');
+    try {
+      const res = await fetch('/api/careers/all');
+      if (!res.ok) throw new Error('fetch failed');
+      const { careers = [] } = await res.json();
+      container.innerHTML = careers.length ? careers.slice(0,10).map(c => `<div class="mb-2"><strong>${c.title}</strong><div class="small-muted">${new Date(c.datePosted).toLocaleDateString()}</div></div>`).join('') : '<div class="text-muted">No careers</div>';
+    } catch {
+      container.innerHTML = '<div class="text-danger">Failed to load careers</div>';
+    }
+  }
+
+// --- Applications modal: load apps into table ---
+async function loadApplications() {
+  const tbody = document.getElementById('adminApplicationsTableBody');
+  tbody.innerHTML = '<tr><td colspan="6">⏳ Loading...</td></tr>'; // ✅ now 6 columns
+  try {
+    const res = await fetch('/api/admin-applications', { credentials: 'include' });
+    if (!res.ok) throw new Error('fetch failed');
+    const data = await res.json();
+
+    if (!Array.isArray(data) || data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6">No applications</td></tr>'; // ✅ 6 cols
+      return;
+    }
+
+    tbody.innerHTML = '';
+    data.forEach(app => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${(app.firstName || '') + ' ' + (app.lastName || '')}</td>
+        <td>${app.phoneNo || ''}</td>
+        <td>${app.email || ''}</td>
+        <td>${app.careerTitle || 'N/A'}</td>  <!-- ✅ show Position -->
+        <td>${app.resume ? `<a href="${app.resume.startsWith('/')?app.resume:'/uploads/resumes/'+app.resume}" target="_blank">View Resume</a>` : 'No Resume'}</td>
+        <td>${app.submittedAt ? new Date(app.submittedAt).toLocaleString() : ''}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    console.error('Applications load error:', err);
+    tbody.innerHTML = '<tr><td colspan="6" class="text-danger">Failed to load applications</td></tr>';
+  }
+}
+
+
+  // When applications modal opens, fetch apps
+  const appsModalEl = document.getElementById('modalApps');
+  appsModalEl?.addEventListener('show.bs.modal', loadApplications);
+
+
+
+// ===== Event Modal: Toggle "Other" required =====
+document.getElementById("title").addEventListener("change", function () {
+  const otherInput = document.getElementById("eventTitleOther");
+  if (this.value === "Other") {
+    otherInput.classList.remove("d-none");
+    otherInput.removeAttribute("disabled");
+    otherInput.setAttribute("required", "true");
+  } else {
+    otherInput.classList.add("d-none");
+    otherInput.setAttribute("disabled", "true");
+    otherInput.removeAttribute("required");
+    otherInput.value = "";
+  }
+});
+
+const eventModalEl = document.getElementById("modalEvent");
+const form = document.getElementById("eventForm");
+const other = document.getElementById("eventTitleOther");
+
+
+// --- Ensure clean modal state after hiding ---
+eventModalEl.addEventListener('hidden.bs.modal', () => {
+
+  // Reset form safely
+  form.reset();
+  form.classList.remove("was-validated");
+  other.classList.add("d-none");
+});
+
+// --- Event Form Submit ---
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  // Validate
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated");
+    return;
+  }
+
+  // Prevent past dates
+  const eventDate = new Date(document.getElementById("eventDateTime").value);
+  if (eventDate < new Date()) {
+    alert("Oops! You can't schedule an event in the past. Please pick a future date.");
+    return;
+  }
+
+  const formData = new FormData(form);
+  const select = document.getElementById("title");
+
+  if (select.value === "Other" && other.value.trim()) {
+    formData.set("title", other.value.trim());
+  }
+
+  try {
+    // Post event
+    const res = await fetch("/api/events/add", { method: "POST", body: formData });
+    if (!res.ok) throw new Error("Failed to post event");
+
+    // Reload feed safely
+    await loadFeed();
+
+    // Hide modal (form will reset automatically after hidden)
+    eventModal.hide();
+
+  } catch (err) {
+    console.error(err);
+    alert("Failed to post event. Try again.");
+  }
+});
+
+// --- Optional: show modal safely ---
+function showEventModal() {
+  // Remove any lingering backdrops first
+  document.querySelectorAll(".modal-backdrop").forEach(b => b.remove());
+  eventModal.show();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// ===== Career Modal: Toggle "Other" required =====
+document.getElementById("careerType").addEventListener("change", function () {
+  const otherInput = document.getElementById("careerTitleOther");
+  if (this.value === "Other") {
+    otherInput.classList.remove("d-none");
+    otherInput.removeAttribute("disabled");
+    otherInput.setAttribute("required", "true");
+  } else {
+    otherInput.classList.add("d-none");
+    otherInput.setAttribute("disabled", "true");
+    otherInput.removeAttribute("required");
+    otherInput.value = "";
+  }
+});
+
+document.getElementById("careerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const form = this;
+
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated");
+    return;
+  }
+
+  const formData = new FormData(form);
+  const select = document.getElementById("careerType");
+  const other = document.getElementById("careerTitleOther");
+
+  if (select.value === "Other" && other.value.trim()) {
+    formData.set("title", other.value.trim());
+  }
+
+  try {
+    const res = await fetch("/api/careers/add", { method: "POST", body: formData });
+    if (!res.ok) throw new Error("Failed to post career");
+
+    // ✅ Update feed instantly
+    await loadFeed();
+
+    // ✅ Close modal and remove backdrop
+    const modalEl = document.getElementById("modalCareer");
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+    modalInstance?.hide();
+
+    // Force remove leftover gray overlay and restore body scroll
+    document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+    document.body.classList.remove('modal-open');
+
+    // ✅ Reset form
+    form.reset();
+    form.classList.remove("was-validated");
+    other.classList.add("d-none");
+
+    showToast("✅ Career posted successfully", "success");
+
+  } catch (err) {
+    console.error("❌ Career submission error:", err);
+    showToast("❌ Failed to post career", "error");
+  }
+});
+
+
+
+
+
+// Update this to your deployed backend
+const API_URL = "http://grayhawks.tupcavite.edu.ph:3000/api/gcash";
+
+async function fetchGcashData() {
+  try {
+    const res = await fetch(API_URL);
+    if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+
+    const data = await res.json();
+
+    // Display image
+    if (data.image) {
+      document.getElementById('previewBox').innerHTML =
+        `<img src="data:image/png;base64,${data.image}" style="max-width:200px" />`;
+    } else {
+      document.getElementById('previewBox').innerHTML = 'No QR uploaded';
+    }
+
+    // Update toggle button text
+    const btn = document.getElementById('disableGcashBtn');
+    btn.textContent = data.enabled == 1 
+      ? 'Disable User GCash Button' 
+      : 'Enable User GCash Button';
+
+    // Show/hide GCash feature for users
+    const gcashFeature = document.getElementById('userGcashButton');
+    if (gcashFeature) gcashFeature.style.display = data.enabled == 1 ? 'inline-block' : 'none';
+
+  } catch (err) {
+    console.error('❌ Failed to fetch GCash data:', err);
+    showToast('❌ Failed to fetch GCash data', 'danger');
+  }
+}
+
+function toggleEdit() {
+  const s = document.getElementById('editSection');
+  s.style.display = s.style.display === 'none' || s.style.display === '' ? 'block' : 'none';
+}
+
+function closeEdit() {
+  document.getElementById('editSection').style.display = 'none';
+}
+
+async function saveImage() {
+  const file = document.getElementById('gcashUpload').files[0];
+  if (!file) return alert('No file selected!');
+
+  const formData = new FormData();
+  formData.append('gcashImage', file);
+
+  try {
+    const res = await fetch(API_URL, { method: 'POST', body: formData });
+    if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+
+    const result = await res.json();
+    if (result.success) {
+      showToast('✅ GCash QRcode saved', 'success');
+      fetchGcashData();
+      closeEdit();
+    } else {
+      alert('Error saving image!');
+    }
+  } catch (err) {
+    console.error('❌ Failed to save image:', err);
+    showToast('❌ Failed to save GCash QR', 'danger');
+  }
+}
+
+async function toggleGcash(button) {
+  const current = button.textContent.includes('Disable');
+  const next = !current;
+
+  try {
+    const res = await fetch(API_URL + '/toggle', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: next })
+    });
+    if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+
+    const result = await res.json();
+    if (result.success) {
+      button.textContent = next ? 'Disable User GCash Button' : 'Enable User GCash Button';
+      showToast(`✔️ GCash ${next ? 'enabled' : 'disabled'}`, 'success');
+
+      const gcashFeature = document.getElementById('userGcashButton');
+      if (gcashFeature) gcashFeature.style.display = next ? 'inline-block' : 'none';
+    } else {
+      alert('Error toggling GCash feature!');
+    }
+  } catch (err) {
+    console.error('❌ Failed to toggle GCash:', err);
+    showToast('❌ Failed to toggle GCash feature', 'danger');
+  }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', fetchGcashData);
+
+
+
+function initNotificationSystem() {
+  const inboxList = document.getElementById('inboxContentList');
+  const badge = document.getElementById('inboxBadge');
+  const inboxPanel = document.getElementById('inboxPanel');
+  const notifToggle = document.getElementById('notificationToggle');
+  const closeInboxPanel = document.getElementById('closeInboxPanel'); // 👈 added
+
+  function updateBadge() {
+    const count = inboxList.querySelectorAll('.inbox-item').length;
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'inline-block' : 'none';
+  }
+
+  function renderNotification(notif) {
+    const item = document.createElement('div');
+    item.className = 'inbox-item p-2 border-bottom cursor-pointer';
+    item.innerHTML = `
+      <div class="d-flex align-items-start">
+        <div class="me-2"><i class="fas fa-bell fa-lg text-primary"></i></div>
+        <div class="flex-fill">
+          <div class="fw-bold">${notif.name || 'Notification'}</div>
+          <div class="small-muted">${notif.message || ''}</div>
+          <div class="small text-muted">${new Date(notif.createdAt || Date.now()).toLocaleString()}</div>
+        </div>
+      </div>
+    `;
+    item.addEventListener('click', () => {
+      fetch(`/api/notifications/${notif.id}`, { method: 'DELETE' }).catch(()=>{});
+      item.remove();
+      updateBadge();
+      if (notif.link) window.location.href = notif.link;
+    });
+    inboxList.prepend(item);
+    updateBadge();
+  }
+
+  // 🔔 Toggle inbox panel
+  notifToggle?.addEventListener('click', () => {
+    const isVisible = inboxPanel.style.display === 'block';
+    inboxPanel.style.display = isVisible ? 'none' : 'block';
+  });
+
+  // ❌ Close button logic
+  closeInboxPanel?.addEventListener('click', () => {
+    inboxPanel.style.display = 'none';
+  });
+
+  // 📥 Fetch initial inbox
+  fetch('/api/admin/inbox')
+    .then(r => r.ok ? r.json() : Promise.reject('Failed'))
+    .then(data => data.reverse().forEach(renderNotification))
+    .catch(e => console.warn('Failed to load inbox', e));
+
+  // ⚡ Real-time notifications
+  try {
+    const socket = io();
+    socket.on('newNotification', renderNotification);
+  } catch (err) {
+    console.warn('Socket.io not available', err);
+  }
+
+  // 🗑 Clear inbox
+  document.getElementById('clearInboxBtn')?.addEventListener('click', () => {
+    showConfirm('Clear all notifications?', async () => {
+      try {
+        const res = await fetch('/api/notifications/clear', { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          inboxList.innerHTML = '';
+          updateBadge();
+          showToast('✅ Inbox cleared', 'success');
+        } else throw new Error('clear failed');
+      } catch {
+        showToast('❌ Failed to clear inbox', 'error');
+      }
+    });
+  });
+}
+
+// admin-homepage.js
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch("/api/auth/me", { credentials: "include" });
+    if (!res.ok) {
+      window.location.replace("/"); // not logged in
+      return;
+    }
+
+    const user = await res.json();
+
+    if (user.role !== "admin") {
+      alert("⛔ Admins only!");
+      window.location.replace("/"); // redirect non-admins
+      return;
+    }
+
+    console.log("✅ Admin verified. You can now load content here.");
+    // Insert code to fetch and render admin dashboard data here
+  } catch (err) {
+    console.error("Error checking session:", err);
+    window.location.replace("/"); // fallback
+  }
+});
+
+
+// Optional: handle back/forward caching
+window.addEventListener('pageshow', (event) => {
+  const perf = performance.getEntriesByType("navigation")[0];
+  const navigationType = perf?.type;
+
+  if (event.persisted || navigationType === 'back_forward') {
+    window.location.reload(); // server will enforce session and role
+  }
+
+
+
+
+
+
+
+    loadFeed();
+    loadGallery();
+    loadIdAnnouncements();
+    loadEvents();
+    loadCareers();
+    initNotificationSystem();
+
+    // Ensure modals close properly when clicking outside etc handled by bootstrap automatically
+
+    // Small UX: open gallery modal loads gallery grid
+    const galleryModalEl = document.getElementById("modalGallery");
+    const galleryModal = galleryModalEl
+      ? bootstrap.Modal.getInstance(galleryModalEl) || new bootstrap.Modal(galleryModalEl)
+      : null;
+
+    // Optional: hide if needed
+    galleryModal?.hide();
+
+    // Load gallery each time modal is opened
+    galleryModalEl?.addEventListener("show.bs.modal", () => loadGallery());
+  });
+
+  // Expose deletePost & deleteImage functions to global (already declared) so inline onclick works
+  window.deletePost = deletePost;
+  window.deleteImage = deleteImage;
+  window.toggleEdit = toggleEdit;
+  window.closeEdit = closeEdit;
+  window.saveImage = saveImage;
+  window.toggleGcash = toggleGcash;
+  window.loadGallery = loadGallery;
+  window.loadFeed = loadFeed;
+  window.loadIdAnnouncements = loadIdAnnouncements;
+
+
+  // ===== Event Modal: Toggle Other Input =====
+document.getElementById("title").addEventListener("change", function () {
+  const otherInput = document.getElementById("eventTitleOther");
+  otherInput.classList.toggle("d-none", this.value !== "Other");
+});
+
+// ===== Career Modal: Toggle Other Input =====
+document.getElementById("careerType").addEventListener("change", function () {
+  const otherInput = document.getElementById("careerTitleOther");
+  otherInput.classList.toggle("d-none", this.value !== "Other");
+});
+
+
+
+document.querySelectorAll("form").forEach(form => {
+  form.addEventListener("submit", function(e) {
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      e.stopPropagation();
+      form.querySelectorAll(":invalid").forEach(input => {
+        input.classList.add("is-invalid");
+      });
+    }
+  });
+
+  form.querySelectorAll("input, select, textarea").forEach(input => {
+    input.addEventListener("input", () => {
+      if (input.checkValidity()) {
+        input.classList.remove("is-invalid");
+      }
+    });
+  });
+});
+
+
+  function filterFeed() {
+    const query = document.getElementById('feedSearch').value.toLowerCase();
+    document.querySelectorAll('.feed-card').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(query) ? 'block' : 'none';
+    });
+  }
+  window.filterFeed = filterFeed;
+
+
+  // Always restore scroll when any modal is hidden
+document.addEventListener("hidden.bs.modal", () => {
+  if (!document.querySelector(".modal.show")) {
+    document.body.classList.remove("modal-open");
+    document.body.style.removeProperty("overflow");
+    document.body.style.removeProperty("padding-right");
+  }
+});
+
+// 📌 Filter applicants by selected month (Admin modal)
+function filterAdminApplicantsByMonth() {
+  const selectedMonth = document.getElementById("adminMonthFilter").value; // format: YYYY-MM
+  if (!selectedMonth) return;
+
+  const rows = document.querySelectorAll("#adminApplicationsTableBody tr");
+  rows.forEach(row => {
+    // ✅ 6th column = "Submitted At"
+    const submittedAt = row.querySelector("td:nth-child(6)")?.innerText.trim();
+    if (!submittedAt) return;
+
+    let date = new Date(submittedAt);
+
+    // Handle non-ISO formats like DD/MM/YYYY
+    if (isNaN(date)) {
+      const match = submittedAt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (match) {
+        // Assume DD/MM/YYYY (adjust if MM/DD/YYYY in your data)
+        const [_, day, month, year] = match;
+        date = new Date(`${year}-${month}-${day}`);
+      }
+    }
+
+    if (isNaN(date)) {
+      console.warn(`⚠️ Skipping invalid date: "${submittedAt}"`);
+      return;
+    }
+
+    const rowMonth = date.toISOString().slice(0, 7); // YYYY-MM
+    row.style.display = (rowMonth === selectedMonth) ? "" : "none";
+  });
+}
+
+// 📌 Reset filter (Admin modal)
+function resetAdminApplicantsFilter() {
+  document.getElementById("adminMonthFilter").value = "";
+  const rows = document.querySelectorAll("#adminApplicationsTableBody tr");
+  rows.forEach(row => row.style.display = "");
+}
+
+
+function printAdminApplications() {
+  const table = document.querySelector("#adminApplicationsTable");
+  if (!table) {
+    console.warn("printAdminApplications: table not found");
+    return;
+  }
+
+  // Clone the table
+  const tableClone = table.cloneNode(true);
+
+  // 🧹 Remove the "Resume" column (both header and cells)
+  const resumeIndex = Array.from(tableClone.querySelectorAll("th"))
+    .findIndex(th => th.innerText.trim().toLowerCase() === "resume");
+  if (resumeIndex >= 0) {
+    // Remove Resume header
+    tableClone.querySelectorAll("th")[resumeIndex].remove();
+    // Remove Resume cells in all rows
+    tableClone.querySelectorAll("tr").forEach(row => {
+      const cells = row.querySelectorAll("td");
+      if (cells[resumeIndex]) cells[resumeIndex].remove();
+    });
+  }
+
+  // Optional: include selected month in header
+  const monthInput = document.getElementById("adminMonthFilter");
+  let monthLabel = "";
+  if (monthInput && monthInput.value) {
+    const [y, m] = monthInput.value.split("-");
+    const monthName = new Date(+y, +m - 1, 1).toLocaleString(undefined, { month: "long" });
+    monthLabel = `<p style="text-align:center;margin:4px 0 12px;font-weight:600;">
+                    Applications for ${monthName} ${y}
+                  </p>`;
+  }
+
+  // Build HTML
+  const docHtml = `
+    <!doctype html>
+    <html>
+      <head>
+        <meta charset="utf-8"/>
+        <title>Career Applications</title>
+        <style>
+          body { font-family: Arial, sans-serif; margin: 20px; background: #fff; color: #222; }
+          h2 { text-align: center; margin-bottom: 8px; }
+          p { margin: 0 0 12px 0; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; }
+          th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+          th { background: #f8f9fa; font-weight: 600; }
+          @media print {
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            thead { display: table-header-group; }
+            tfoot { display: table-footer-group; }
+          }
+        </style>
+      </head>
+      <body>
+        <h2>Career Applications</h2>
+        ${monthLabel}
+        ${tableClone.outerHTML}
+      </body>
+    </html>
+  `;
+
+  // Create hidden iframe for printing
+  const iframe = document.createElement("iframe");
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  iframe.setAttribute("aria-hidden", "true");
+  document.body.appendChild(iframe);
+
+  const iframeDoc = iframe.contentWindow || iframe.contentDocument;
+  const doc = iframeDoc.document || iframeDoc;
+  doc.open();
+  doc.write(docHtml);
+  doc.close();
+
+  // 🖨️ Print once, safely
+  iframe.onload = () => {
+    const win = iframe.contentWindow || iframe;
+    setTimeout(() => {
+      win.focus();
+      win.print();
+    }, 150);
+  };
+
+  // ✅ Cleanup after printing
+  const cleanUp = () => {
+    setTimeout(() => {
+      if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+    }, 500);
+  };
+
+  // Some browsers fire this after printing is done
+  iframe.contentWindow.onafterprint = cleanUp;
+}
+  </script>
+</body>
+</html>

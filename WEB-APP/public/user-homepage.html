@@ -1,0 +1,3233 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOME | TUP - Cavite</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Albert+Sans:wght@400;500;700&family=Sanchez&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="icon" type="image/png" href="/Logo2.png">
+
+  <style>
+    /* Minimal custom styles to get a FB-like feel */
+    body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #bebebe;
+  color: #111827;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Transparent background logo overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('logo2.png') no-repeat center center;
+  background-size: 600px auto; /* ✅ Change size here (e.g. 150px, 400px, etc.) */
+  opacity: 0.30;               /* ✅ Adjust transparency (0 = invisible, 1 = full) */
+  pointer-events: none;        /* Keeps it unclickable */
+  z-index: -1;                 /* Puts it behind everything */
+}
+    .left-col { min-width: 220px; max-width: 270px; position: sticky; top: 80px; height: calc(100vh - 100px); overflow-y: auto;}
+    .right-col { min-width: 260px; max-width: 320px; position: sticky; top: 80px; height: calc(100vh - 100px); overflow-y: auto; }
+    .feed-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border: 1px solid #e0e0e0;
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .feed-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feed-header img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #d8d8d8;
+    }
+
+    .feed-header strong {
+      font-size: 15px;
+    }
+
+    .feed-badges span {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 12px;
+      margin-left: 6px;
+    }
+
+    .badge-career {
+      background-color: #198754;
+      color: #fff;
+    }
+
+    .badge-active {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+
+    .feed-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 3px solid #b9b9b9;
+    }
+
+    .feed-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .feed-desc {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .feed-company {
+      font-size: 13px;
+      color: #6c757d;
+      margin-bottom: 8px;
+    }
+
+    .feed-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 13px;
+      color: #6c757d;
+      gap: 5px;
+    }
+
+    .profile-pic-sm1 { width:80px; height:80px; object-fit:cover; border-radius:50%; border: 2px solid #000000;}
+    .profile-pic-sm { width:40px; height:40px; object-fit:cover; border-radius:50%; border: 2px solid #000000;}
+    .sidebar-link { display:flex; align-items:center; gap:.75rem; padding:.5rem .25rem; border-radius:8px; color:#111; text-decoration:none; }
+    .sidebar-link:hover { background:#e9ecef; text-decoration:none; }
+    .badge-custom { background: #e9ecef; color:#333; padding:.25rem .5rem; border-radius: .5rem; font-size: .72rem; }
+    #toast-container { position: fixed; right: 20px; top: 80px; z-index: 2000; display:flex; flex-direction:column; gap:8px; }
+    .toast { padding:10px 14px; color:#fff; border-radius:6px; box-shadow: 0 4px 10px rgba(0,0,0,.12); opacity: .98; }
+    .toast.info { background:#0dcaf0; }
+    .toast.success { background:#28a745; }
+    .toast.error { background:#dc3545; }
+    .toast.warning { background:#ffc107; color:#000; }
+    .countdown { font-weight:600; color:#555; }
+    .profile-card { display:flex; gap:1rem; align-items:center; }
+    .applications-table { width:100%; border-collapse: collapse; }
+    .applications-table th, .applications-table td { padding:.5rem; border-bottom:1px solid #eee; text-align:left; }
+    .modal-body .form-label { font-weight:600; }
+    .register-btn { margin-top: 8px; }
+    .badge-pending {
+      background-color: orange;
+      color: white;
+    }
+    #idRequestStatusContent .badge {
+      font-size: 1.2rem;    /* larger text */
+      padding: 0.6em 1em;   /* more padding */
+    }
+    /* Responsive */
+    @media (max-width: 991px) {
+      .left-col, .right-col { display:none; }
+    }
+    main.col-lg-6 {
+      margin: 0 auto;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;        /* sticks to the top */
+      z-index: 1050; /* ensures it's above other content */
+    }
+    nav.flex-column {
+      position: sticky;
+      top: 80px; /* distance from top (below navbar) */
+      max-height: calc(100vh - 100px); 
+      overflow-y: auto; /* add scrolling if items overflow */
+      background: #fff; 
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    
+  </style>
+</head>
+<body>
+
+
+<!-- MODERN MOBILE-FIRST NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background: linear-gradient(175deg, #882323 55%, #000000 60%);">
+  <div class="container-fluid d-flex justify-content-center align-items-center">
+
+    <!-- Mobile row: Brand + Sidebar + Collapse -->
+    <div class="d-flex d-lg-none align-items-center justify-content-between w-100 mb-2">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2 flex-shrink-0" href="/Dk8Lm4Qp9-YtVf_7bR2dKr6Gh1jL5Wq3NzTyUw">
+        <img src="Logo2.png" alt="logo" width="38" height="38" class="rounded-circle shadow-sm">
+        <strong class="text-nowrap">TUPCavite Alumni</strong>
+      </a>
+
+      <!-- Sidebar toggle button -->
+      <button class="btn btn-outline-light shadow-sm" type="button"
+              data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+              aria-controls="mobileSidebar" aria-label="Open sidebar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="3" width="7" height="7" rx="2" />
+          <rect x="3" y="14" width="7" height="7" rx="2" />
+          <rect x="14" y="14" width="7" height="7" rx="2" />
+        </svg>
+      </button>
+
+<!-- Navbar collapse toggle -->
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation"
+        style="background-image: url('data:image/svg+xml;charset=utf8,<svg viewBox=&quot;0 0 30 30&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path stroke=&quot;rgba(255,255,255,1)&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-miterlimit=&quot;10&quot; d=&quot;M4 7h22M4 15h22M4 23h22&quot;/></svg>'); width: 30px; height: 30px; background-size: 100% 100%; border: none;">
+</button>
+
+    </div>
+
+    <!-- Entire navbar content centered (desktop + collapsed mobile content) -->
+    <div class="d-flex align-items-center justify-content-center w-100 flex-wrap flex-lg-nowrap" style="gap: 1rem; max-width: 1200px;">
+
+      <!-- Brand (desktop) -->
+      <a class="navbar-brand d-none d-lg-flex align-items-center gap-2 flex-shrink-0" href="/Dk8Lm4Qp9-YtVf_7bR2dKr6Gh1jL5Wq3NzTyUw">
+        <img src="Logo2.png" alt="logo" width="38" height="38" class="rounded-circle shadow-sm">
+        <strong class="text-nowrap">TUPCavite Alumni</strong>
+      </a>
+
+      <!-- Collapsible content -->
+      <div class="collapse navbar-collapse justify-content-center flex-grow-1" id="mainNavbar">
+
+        <!-- Search bar -->
+        <form class="d-flex flex-grow-1 justify-content-center my-0 mx-2" role="search" onsubmit="return false;">
+          <input id="feedSearch" class="form-control rounded" type="search"
+                 placeholder="🔍 Search events or careers..." style="max-width: 500px;" oninput="filterFeed()">
+        </form>
+
+        <!-- Profile dropdown + Sign out -->
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <div class="dropdown">
+            <a class="d-flex align-items-center text-decoration-none dropdown-toggle"
+               href="#" id="profileDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false">
+              <img id="profilePicSmall" src="/public/images/default-profile.png"
+                   alt="profile" class="rounded-circle border border-white" width="36" height="36">
+              <span id="displayName" class="ms-2 text-white fw-medium text-nowrap">GUEST</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><a class="dropdown-item" href="#" id="openProfileMenu">View Profile</a></li>
+              <li><a class="dropdown-item" href="#" id="viewApplicationsBtnSidebar">My Applications</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" id="openIdRequestBtn">ID Request</a></li>
+            </ul>
+          </div>
+          <button id="signOutBtn" class="btn btn-outline-danger btn-sm text-nowrap">Sign Out</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+<!-- MAIN LAYOUT -->
+<div class="container mt-3">
+  <div class="row gx-4">
+    
+    <!-- LEFT SIDEBAR (Desktop only) -->
+    <aside class="col-lg-3 left-col d-none d-lg-block">
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="profile-card d-flex align-items-center">
+            <img id="profilePic" src="/public/images/default-profile.png" alt="profile" class="profile-pic-sm1 me-2">
+            <div>
+              <h6 id="nameTop" class="mb-0" style="text-transform: uppercase;">NAME</h6>
+              <small id="userNameTop">Username</small>
+            </div>
+          </div>
+          <hr>
+          <nav class="nav flex-column">
+            <a class="sidebar-link" href="/Dk8Lm4Qp9-YtVf_7bR2dKr6Gh1jL5Wq3NzTyUw"><i class="bi bi-house"></i> Home</a>
+            <a class="sidebar-link" href="#" id="openApplicationsFromSidebar"><i class="bi bi-journal-text"></i> My Applications</a>
+            <a class="sidebar-link" href="#" id="openIdStatusSidebar"><i class="bi bi-credit-card"></i> ID Request Status</a>
+            <a class="sidebar-link" href="/Kp4Lm7Qx9-YtVf_8bR3dKr2Gh1jL5Wz6NyTyUv"><i class="bi bi-image"></i> Gallery</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ID Announcements (desktop only) -->
+      <div class="card">
+        <div class="card-body">
+          <h6 class="mb-2">ID Announcements</h6>
+          <div id="idAnnouncementList">Loading...</div>
+        </div>
+      </div>
+    </aside>
+
+<!-- 📱 OFFCANVAS SIDEBAR (MOBILE ONLY) -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+  <div class="offcanvas-header d-flex flex-column align-items-center text-center position-relative">
+    <!-- Logo + University Name -->
+    <img src="Logo2.png" 
+     alt="TUPC Logo" 
+     style="height:200px; width:auto; margin-top:80px; margin-bottom:8px;">
+    <h6 class="fw-bold text-center mb-1" style="text-transform: uppercase; font-size: 1rem;">
+      TUP Cavite Alumni Web Portal
+    </h6>
+  </div>
+
+    <div class="offcanvas-body p-0 mt-4">
+      <hr class="my-0">
+      <nav class="nav flex-column text-center">
+        <a class="sidebar-link py-2" href="/Dk8Lm4Qp9-YtVf_7bR2dKr6Gh1jL5Wq3NzTyUw">
+          <i class="bi bi-house me-1"></i> Home
+        </a>
+        <a class="sidebar-link py-2" href="#" id="openApplicationsFromSidebarMobile">
+          <i class="bi bi-journal-text me-1"></i> My Applications
+        </a>
+        <a class="sidebar-link py-2" href="#" id="openIdStatusSidebarMobile">
+          <i class="bi bi-credit-card me-1"></i> ID Request Status
+        </a>
+        <a class="sidebar-link py-2" href="/Kp4Lm7Qx9-YtVf_8bR3dKr2Gh1jL5Wz6NyTyUv">
+          <i class="bi bi-image me-1"></i> Gallery
+        </a>
+      </nav>
+    </div>
+</div>
+
+
+    <!-- CENTER FEED -->
+    <div class="col-lg-6">
+      <div id="feed">
+        <!-- feed cards go here -->
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="col-lg-3 right-col">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6>Events Announcements</h6>
+          <div id="eventList">Loading...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h6>Career Opportunities</h6>
+          <div id="careerList">Loading...</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+
+
+  <!-- Toast container -->
+  <div id="toast-container" style="position: fixed; top: 80px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px;"></div>
+
+  <!-- ID REQUEST STATUS MODAL -->
+  <div class="modal fade" id="idStatusModalBS" tabindex="-1" aria-labelledby="idStatusModalLabel">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="idStatusModalLabel">📌 ID Request Status</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="idRequestStatusContent">
+          Loading status...
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+</div>
+
+
+
+<!-- MODERN PROFILE MODAL -->
+<div class="modal fade" id="modalProfile" tabindex="-1" aria-labelledby="modalProfileLabel">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      
+      <!-- Header -->
+      <div class="modal-header bg-primary text-white py-3 px-4">
+        <h5 class="modal-title fw-bold">My Profile</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body p-4">
+        <div class="row g-4">
+          <!-- Profile Picture Card -->
+          <div class="col-md-4 text-center">
+            <div class="card border-0 shadow-sm p-3 rounded-4">
+              <img id="modalProfilePic" 
+                   src="/public/images/default-profile.png" 
+                   class="rounded-circle border border-secondary mb-3 shadow-sm" 
+                   width="140" height="140">
+              <div>
+                <button id="changePicBtn" type="button" class="btn btn-outline-primary btn-sm fw-semibold">
+                  Change Picture
+                </button>
+                <input type="file" id="uploadProfilePic" accept="image/*" style="display:none;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Info Card -->
+          <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-3 rounded-4">
+              <h4 id="name" class="fw-bold mb-2">NAME</h4>
+              <div class="mb-2"><strong>Username:</strong> <span id="userName">-</span></div>
+
+              <!-- Editable Fields -->
+              <div class="mb-3">
+                <strong>Email:</strong>
+                <span id="personalEmail">-</span>
+                <input id="editPersonalEmail" class="form-control form-control-sm mt-1 rounded-3" 
+                       style="display:none;" required>
+              </div>
+
+              <div class="mb-3">
+                <strong>Phone:</strong>
+                <span id="phoneNo">-</span>
+                <input id="editPhoneNo" class="form-control form-control-sm mt-1 rounded-3"
+                       style="display:none; width: 70%;"
+                       placeholder="Enter phone number" maxlength="13"
+                       oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,13);" required>
+              </div>
+
+              <div class="mb-3">
+                <strong>Civil Status:</strong>
+                <span id="civilStatus">-</span>
+                <select id="editCivilStatus" class="form-select form-select-sm mt-1 rounded-3" style="display:none; width: 70%;" required>
+                  <option value="" disabled selected hidden>Choose</option>
+                  <option value="SINGLE">SINGLE</option>
+                  <option value="MARRIED">MARRIED</option>
+                  <option value="SEPARATED">SEPARATED</option>
+                  <option value="WIDOWED">WIDOWED</option>
+                  <option value="DIVORCED">DIVORCED</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <strong>Employment Status:</strong>
+                <span id="employmentStatusDisplay">-</span>
+                <select id="employmentStatus" class="form-select form-select-sm mt-1 rounded-3" style="display:none; width: 70%;">
+                  <option value="">Select...</option>
+                  <option value="Employed">Employed</option>
+                  <option value="Unemployed">Unemployed</option>
+                  <option value="Underemployed">Underemployed</option>
+                  <option value="Self-Employed">Self-Employed</option>
+                </select>
+                <div id="employmentExtraFields" class="mt-2" style="display:none;"></div>
+              </div>
+
+              <div class="mb-3 d-flex align-items-center gap-2">
+                <strong>Years of Service:</strong>
+                <span id="yearsOfServiceDisplay">-</span>
+                <input id="yearsOfServiceNum" type="number" min="0" class="form-control form-control-sm mt-1 rounded-3"
+                       placeholder="Number" style="display:none; width: 80px;">
+                <select id="yearsOfServiceUnit" class="form-select form-select-sm mt-1 rounded-3" style="display:none; width: 100px;">
+                  <option value="YEARS">YEARS</option>
+                  <option value="MONTHS">MONTHS</option>
+                </select>
+              </div>
+
+              <!-- Buttons -->
+              <div class="mt-3 d-flex gap-2 flex-wrap">
+                <button id="editBtn" class="btn btn-outline-secondary btn-sm fw-semibold">Edit</button>
+                <button id="saveBtn" class="btn btn-primary btn-sm fw-semibold" style="display:none;">Save</button>
+                <button id="confirmProfileBtn" class="btn btn-success btn-sm fw-semibold" style="display:none;" disabled>Confirm</button>
+              </div>
+              <div id="profileNotice" class="mt-2 text-warning" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Extra Details Grid -->
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+          <div class="p-2 bg-light rounded-3 shadow-sm"><strong>Gender:</strong> <span id="gender">-</span></div>
+          <div class="p-2 bg-light rounded-3 shadow-sm"><strong>Date of Birth:</strong> <span id="dateBirth">-</span></div>
+          <div class="p-2 bg-light rounded-3 shadow-sm"><strong>Major:</strong> <span id="major">-</span></div>
+          <div class="p-2 bg-light rounded-3 shadow-sm"><strong>Year Started:</strong> <span id="yearStarted">-</span></div>
+          <div class="p-2 bg-light rounded-3 shadow-sm"><strong>Graduated:</strong> <span id="graduated">-</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- APPLICATIONS MODAL -->
+<div class="modal fade" id="applicationsModalBS" tabindex="-1" aria-labelledby="applicationsModalLabel">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title">My Applications</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        
+        <!-- 📅 Month filter -->
+        <div class="mb-3 d-flex align-items-center gap-2">
+          <label for="userMonthFilter" class="fw-bold">📅 Select Month:</label>
+          <input type="month" id="userMonthFilter" class="form-control" style="max-width:200px;">
+          <button class="btn btn-sm btn-primary" onclick="filterUserApplicationsByMonth()">Filter</button>
+          <button class="btn btn-sm btn-secondary" onclick="resetUserApplicationsFilter()">Reset</button>
+        </div>
+
+        <!-- Applications Table -->
+        <table class="applications-table table table-striped">
+          <thead>
+            <tr>
+              <th>COMPANY</th>
+              <th>POSITION</th>
+              <th>DATE APPLIED</th>
+              <th>RESUME</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTableBody">
+            <tr><td colspan="4">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ID REQUEST MODAL -->
+<div class="modal fade" id="idRequestModalBS" tabindex="-1" aria-labelledby="idRequestModalLabel">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="idRequestForm" enctype="multipart/form-data">
+        <div class="modal-header">
+          <h5 class="modal-title">ID Request Form</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          
+          <!-- Upload ID (images only) -->
+          <div class="mb-3">
+            <label class="form-label">Upload Valid ID *</label>
+            <input type="file" name="idImage" class="form-control" required accept="image/*">
+          </div>
+
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label class="form-label">Full Name on Official Records *</label>
+            <input type="text" id="fullName" name="fullName" class="form-control" maxlength="30" required readonly style="text-transform: uppercase;">
+          </div>
+
+          <!-- Course Major -->
+          <div class="mb-3">
+            <label class="form-label">Course Major *</label>
+            <input type="text" id="degree" name="degree" class="form-control" required readonly style="text-transform: uppercase;">
+          </div>
+
+          <!-- Year Graduated + Student No -->
+          <div class="row g-2">
+            <div class="col">
+              <label class="form-label">Year Graduated *</label>
+              <input type="text" id="yearGraduated" name="yearGraduated" class="form-control" readonly style="text-transform: uppercase;">
+            </div>
+            <div class="col">
+              <label class="form-label">Student No. *</label>
+              <input type="text" id="studentNo" name="studentNo" class="form-control" readonly style="text-transform: uppercase;">
+            </div>
+          </div>
+
+          <!-- Phone No -->
+          <div class="mb-3 mt-2">
+            <label class="form-label">Phone No. *</label>
+            <input type="tel" id="idRequestPhoneNo" name="phoneNo" class="form-control" readonly style="text-transform: uppercase;">
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Personal Email Address *</label>
+            <input type="email" id="email" name="email" class="form-control" readonly style="text-transform: uppercase;">
+          </div>
+
+          <!-- Instructions -->
+          <div class="mb-3" id="idRequestInstructions" style="display:none; background:#f8f9fa; padding:10px; border-radius:5px;">
+            <!-- Instructions will appear here after submission -->
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" onclick="submitIdRequestForm()">Submit</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="document.getElementById('idRequestForm').reset()">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+  <!-- MENS BASKETBALL MODAL -->
+  <div class="modal fade" id="mensBasketballModalBS" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="mensBasketballForm" class="modal-body p-4">
+          <div class="modal-header">
+            <h5 class="modal-title">Men's Basketball Registration "Minumum of 10 Player"</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Team Name</label>
+            <input type="text" id="teamName" name="teamName" maxlength="20" class="form-control" required oninput="validateTeamName(this)">
+            <small id="teamNameError" class="text-danger"></small>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Age Range "20-30"</label>
+            <input type="text" id="ageRange" name="ageRange" maxlength="5" class="form-control" required oninput="validateAgeRange(this)">
+          </div>
+
+          <div id="membersContainer">
+            <div class="member mb-2 d-flex gap-2">
+              <input type="text" name="firstName[]" placeholder="First Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+              <input type="text" name="middleInitial[]" placeholder="M.I." maxlength="2" class="form-control" oninput="validateMiddleInitial(this)">
+              <input type="text" name="lastName[]" placeholder="Last Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary" onclick="addMember()">+ Add Member</button>
+            <button type="submit" class="btn btn-primary">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOMECOMING MODAL -->
+  <div class="modal fade" id="homecomingModalBS" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="homecomingForm" class="modal-body p-4" enctype="multipart/form-data">
+          <div class="modal-header">
+            <h5 class="modal-title">Homecoming Event Registration</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-4">
+              <input type="text" name="firstName" id="firstName" placeholder="First Name" class="form-control" maxlength="20" required oninput="this.value = formatName(this.value)">
+            </div>
+            <div class="col-md-2">
+              <input type="text" 
+       name="middleInitial" 
+       id="middleInitial" 
+       placeholder="Initial" 
+       class="form-control" 
+       maxlength="2" 
+       required
+       oninput="validateMiddleInitial(this)">
+            </div>
+            <div class="col-md-6">
+              <input type="text" name="lastName" id="lastName" placeholder="Last Name" class="form-control" maxlength="20" required oninput="this.value = formatName(this.value)">
+            </div>
+          </div>
+
+          <div class="row g-2 mt-2">
+            <div class="col-md-6">
+              <label class="form-label">Sex:</label>
+              <select name="sex" class="form-select" required>
+                <option value="" disabled selected>Select Sex</option>
+                <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Program:</label>
+              <select name="program" class="form-select" required>
+                <option value="" disabled selected>Select Program</option>
+              <!-- BET Programs -->
+              <option value="BET">BET</option>
+              <option value="BET-CoET">BET-CoET</option>
+              <option value="BET-ET">BET-ET</option>
+              <option value="BET-ElecT">BET-ElecT</option>
+              <option value="BET-MT">BET-MT</option>
+              <option value="BET-MT-Auto">BET-MT-Auto</option>
+              <option value="BET-MT-PP">BET-MT-PP</option>
+
+              <!-- BTVTEd Programs -->
+              <option value="BTVTEd">BTVTEd</option>
+              <option value="BTVTEd-CP">BTVTEd-CP</option>
+              <option value="BTVTEd-ET">BTVTEd-ET</option>
+
+              <!-- BSIE Programs -->
+              <option value="BSIE">BSIE</option>
+              <option value="BSIE-HE">BSIE-HE</option>
+              <option value="BSIE-IA">BSIE-IA</option>
+              <option value="BSIE-ICT">BSIE-ICT</option>
+
+              <!-- Engineering -->
+              <option value="BSCE">BSCE</option>
+              <option value="BSEE">BSEE</option>
+              <option value="BSME">BSME</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-2 mt-2">
+            <div class="col-md-6">
+              <input type="text" name="yearGraduated" id="yearGraduatedHome" placeholder="Year Graduated" maxlength="4" class="form-control" required oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4)">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Add-on Options:</label>
+              <div class="d-flex gap-2">
+                <label class="form-check-label"><input class="form-check-input" type="radio" name="addon" value="100"> ₱100 – 4 drinks</label>
+                <label class="form-check-label"><input class="form-check-input" type="radio" name="addon" value="500"> ₱500 – unlimited drinks</label>
+                <label class="form-check-label"><input class="form-check-input" type="radio" name="addon" value="no addon"> No add-on</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label">Upload Receipt (PNG/JPG only):</label>
+            <input type="file" id="receiptInput" name="receipt" accept="image/png, image/jpeg" class="form-control">
+          </div>
+
+          <div class="mt-3 d-flex gap-2">
+            <button type="button" id="gcashBtn" class="btn btn-outline-primary" onclick="openGcashModal()">View GCash Payment QR Code</button>
+            <button type="submit" class="btn btn-primary">REGISTER</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- GCASH Modal -->
+  <div class="modal fade" id="gcashModalBS" tabindex="-1">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">GCash Payment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" id="modalImageContainer">No GCash image uploaded yet.</div>
+      </div>
+    </div>
+  </div>
+
+  
+<!-- SHADOW-BOX COMBINED MODAL -->
+<div class="modal fade" id="applicationSurveyModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      
+      <!-- Modal Header -->
+      <div class="modal-header bg-dark text-white rounded-top-4">
+        <h5 class="modal-title fw-bold">Employment Application & Career Survey</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form id="applicationSurveyForm" class="modal-body p-4" enctype="multipart/form-data">
+        <input type="hidden" name="careerId" id="combinedCareerId">
+        <input type="hidden" name="userId" id="combinedUserId">
+
+        <!-- Step 1: Employment Application -->
+        <div id="employmentSection" class="card border-2 shadow-sm mb-10">
+          <div class="card-body">
+            <h6 class="fw-bold mb-3 text-primary">Employment Application</h6>
+
+            <!-- Short, Professional Description -->
+          <p class="text-muted mb-4" style="font-size: 0.95rem; line-height: 1.6; text-align: justify;">
+            This brief employment section serves as an initial requirement in your job application. 
+            Please review the details carefully, as the information provided helps us assess your qualifications 
+            and streamline the recruitment process efficiently. <br><br>
+            If you wish to update any of your personal information, go to the top-right corner of the page where your name appears, 
+            click <strong>“View Profile”</strong>, and then select <strong>“Edit”</strong>. 
+            Please note that only your <strong>Gmail</strong> and <strong>Phone Number</strong> can be modified.
+          </p>
+
+
+
+            <div class="mb-3">
+              <label class="form-label">First Name</label>
+              <input type="text" id="employmentFirstName" name="firstName" class="form-control shadow-sm" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Last Name</label>
+              <input type="text" id="employmentLastName" name="lastName" class="form-control shadow-sm" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="tel" id="employmentPhoneNo" name="phoneNo" class="form-control shadow-sm" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" id="employmentEmail" name="email" class="form-control shadow-sm" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Upload Resume (PDF)</label>
+              <input type="file" id="resumeUpload" name="resume" accept="application/pdf" class="form-control shadow-sm" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Career Survey -->
+        <div id="surveySection" class="card border-2 shadow-sm mb-10" style="display: none;">
+          <div class="card-body">
+            <h6 class="fw-bold mb-3 text-primary">Career Survey</h6>
+            <p class="text-muted small">
+              Please complete this short survey to help us better understand your career interests and employment status. 
+              Your responses will remain confidential and will only be used for career development purposes.
+            </p>
+
+            <div class="mb-3">
+              <label class="form-label">First Name</label>
+              <input type="text" id="surveyFirstName" name="surveyFirstName" class="form-control shadow-sm" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Last Name</label>
+              <input type="text" id="surveyLastName" name="surveyLastName" class="form-control shadow-sm" readonly>
+            </div>
+
+<div class="mb-3">
+  <label class="form-label">Field of Interest</label>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" name="interested" id="interestedYes" value="Yes" required>
+    <label class="form-check-label" for="interestedYes">YES</label>
+  </div>
+</div>
+
+
+<div class="mb-3">
+  <label class="form-label">Employment Status</label>
+  <input type="text" id="employmentStatusDisplay" class="form-control shadow-sm" readonly>
+</div>
+
+
+
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-lg btn-primary w-100 shadow-sm" id="finalSubmitBtn" style="display:none;">
+            Apply
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- SPORTFEST Modal -->
+<div class="modal fade" id="sportfestModalBS" tabindex="-1">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content">
+      <form id="sportfestForm" class="modal-body p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">REGISTRATION</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="mb-2">
+          <label for="firstName" class="form-label">First Name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="First Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+        </div>
+
+        <div class="mb-2">
+          <label for="middleInitial" class="form-label">Middle Initial</label>
+          <input type="text" id="middleInitial" name="middleInitial" placeholder="NA if none" maxlength="2" class="form-control text-uppercase" oninput="validateMiddleInitial(this)">
+        </div>
+
+        <div class="mb-2">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Last Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+        </div>
+
+        <div class="mb-2">
+          <label for="sex" class="form-label">Sex</label>
+          <select name="sex" id="sex" class="form-select" required>
+            <option value="" disabled selected>Select Sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label for="extension" class="form-label">Suffix / Extension</label>
+          <select name="extension" id="extension" class="form-select">
+            <option value="NONE">NONE</option>
+            <option value="JR">JR</option>
+            <option value="SR">SR</option>
+            <option value="I">I</option>
+            <option value="II">II</option>
+            <option value="III">III</option>
+            <option value="IV">IV</option>
+            <option value="V">V</option>
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label for="batch" class="form-label">Batch / Year Graduated</label>
+          <input type="text" id="batch" name="batch" placeholder="Batch / Year Graduated" maxlength="4" class="form-control" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <input type="hidden" name="sportType" id="sportTypeField">
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Notification / survey box (top-right) -->
+  <div id="surveyNotification" class="survey-notification" style="display:none;position:fixed;right:20px;bottom:20px;z-index:2000;">
+    <div id="surveyNotificationMsg" class="p-3 bg-white border rounded shadow"></div>
+  </div>
+
+  <!-- END OF HTML STRUCTURE -->
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- MERGED & CLEANED SCRIPT (parts 1 + 2 + 3 merged) -->
+  <script type="module">
+  // // Import sign-out module at top level
+  // import { setupSignOut } from './sign-out.js';
+  // try {
+  //   setupSignOut('user');
+  // } catch (e) {
+  //   // module absent - ignore
+  //   console.debug('sign-out module not loaded:', e);
+  // }
+  // --- Sign out logic (simple) ---
+  document.getElementById('signOutBtn').addEventListener('click', () => {
+    sessionStorage.clear(); // ✅ only clear user session
+    window.location.href = '/';
+  });
+
+  // ------------------------------
+  // Utility / formatting functions
+  // ------------------------------
+  function formatDegree(value) {
+    value = (value || '').replace(/[^a-zA-Z\-]/g, '');
+    const firstDash = value.indexOf('-');
+    if (firstDash !== -1) value = value.substring(0, firstDash + 1) + value.substring(firstDash + 1).replace(/\-/g, '');
+    return value.toUpperCase();
+  }
+  function formatName(value) {
+    value = (value || '').replace(/[^a-zA-Z\s]/g, '');
+    return value.replace(/\b\w/g, char => char.toUpperCase());
+  }
+  function validateAgeRange(input) {
+    input.value = input.value.replace(/[^0-9-]/g, '').slice(0,5);
+  }
+  function validateName(input) {
+    input.value = input.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function validateMiddleInitial(input) {
+    // Convert to uppercase
+    input.value = input.value.toUpperCase();
+
+    // Allow only single letters (A-Z, Ñ) OR exactly NA or N/A
+    const val = input.value;
+
+    // Remove invalid characters
+    if (val === 'NA' || val === 'N/A') return; // allow exact NA or N/A
+
+    // If more than 1 character and not NA/N/A, keep only first letter
+    if (val.length > 1) {
+      input.value = val.charAt(0);
+      return;
+    }
+
+    // Allow single letters A-Z or Ñ
+    if (!/^[A-ZÑ]?$/.test(input.value)) {
+      input.value = '';
+    }
+  }
+  function validateTeamName(input) {
+    const msg = document.getElementById("teamNameError");
+    const regex = /^[a-zA-Z0-9 ]*$/;
+    msg.textContent = regex.test(input.value) ? '' : '❌ Only letters, numbers, and spaces allowed.';
+  }
+  function validateNameC(input) {
+    input.value = input.value.replace(/[^a-zA-Z\s]/g, '').toUpperCase().slice(0,20);
+  }
+
+  // ------------------------------
+  // Unified Toast Helper
+  // ------------------------------
+// Utility to show notifications
+function getNotificationContainer() {
+    let container = document.getElementById('notification-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'notification-container';
+        container.style.position = 'fixed';
+        container.style.top = '20px';
+        container.style.right = '20px';
+        container.style.display = 'flex';
+        container.style.flexDirection = 'column';
+        container.style.gap = '10px';
+        container.style.zIndex = '2000';
+        document.body.appendChild(container);
+    }
+    return container;
+}
+
+function showNotification(message, type = 'success', duration = 4000) {
+    const container = getNotificationContainer();
+
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.style.padding = '10px 20px';
+    notification.style.borderRadius = '6px';
+    notification.style.color = '#fff';
+    notification.style.minWidth = '200px';
+    notification.style.boxShadow = '0 4px 10px rgba(0,0,0,0.15)';
+    notification.style.opacity = '0';
+    notification.style.transform = 'translateX(100%)';
+    notification.style.transition = 'all 0.5s ease';
+
+    // Set background color based on type
+    switch (type) {
+        case 'success': notification.style.backgroundColor = '#28a745'; break;
+        case 'error': notification.style.backgroundColor = '#dc3545'; break;
+        case 'warning': notification.style.backgroundColor = '#ffc107'; notification.style.color = '#000'; break;
+        case 'info': notification.style.backgroundColor = '#0dcaf0'; break;
+        default: notification.style.backgroundColor = '#333';
+    }
+
+    container.appendChild(notification);
+
+    // Animate in
+    requestAnimationFrame(() => {
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateX(0)';
+    });
+
+    // Remove after duration
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(100%)';
+        notification.addEventListener('transitionend', () => notification.remove());
+    }, duration);
+}
+
+// ------------------------------
+// DOM Ready / Pageshow handling
+// ------------------------------
+window.addEventListener("DOMContentLoaded", () => {
+  const role = sessionStorage.getItem("userRole");
+
+  // If logged-in user tries to access the public homepage → redirect them
+  if (role === "admin") {
+    window.location.replace("/Rm8Zp2Xy7-LtVf_9qR3dKp6Gh1jL5Ww4NzTyUq");
+    return;
+  }
+
+  if (role === "employer") {
+    window.location.replace("/Wq7Rm2Xp9-LtVf_8bR3dKp6Gh1jL5Wz4NyTyUx");
+    return;
+  }
+
+if (role === "alumni") {
+  window.location.replace("/Dk8Lm4Qp9-YtVf_7bR2dKr6Gh1jL5Wq3NzTyUw");
+}
+
+  // If no role → stay on homepage (user not logged in)
+
+
+
+
+
+    // Wire up buttons that open modals
+    document.getElementById('openProfileMenu')?.addEventListener('click', e => {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('modalProfile'));
+      modal.show();
+      loadProfileData(true);
+    });
+
+    document.getElementById('viewApplicationsBtn')?.addEventListener('click', () => {
+      openApplicationsModal();
+    });
+    document.getElementById('viewApplicationsBtnSidebar')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openApplicationsModal();
+    });
+
+    document.getElementById('openIdRequestBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('idRequestModalBS'));
+      modal.show();
+    });
+    document.getElementById('openIdRequestFromSidebar')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('idRequestModalBS'));
+      modal.show();
+    });
+
+    document.getElementById('changePicBtn')?.addEventListener('click', () => {
+      document.getElementById('uploadProfilePic').click();
+    });
+
+
+document.getElementById('signOutBtn')?.addEventListener('click', async () => {
+  try {
+    // Call server to destroy session
+    await fetch('/logout', { method: 'POST' });
+  } catch (err) {
+    console.error('Logout failed', err);
+  }
+
+  // Clear any client-side sessionStorage (optional)
+  try { sessionStorage.clear(); } catch {}
+
+  // Redirect to public homepage
+  window.location.replace('/');
+});
+
+// profile edit/save
+document.getElementById('editBtn')?.addEventListener('click', enableEdit);
+document.getElementById('saveBtn')?.addEventListener('click', saveProfile);
+
+// Get references
+const profileInput = document.getElementById('profileImageInput'); // the file input
+const confirmBtn = document.getElementById('confirmProfileBtn');
+
+// Initially disable confirm button if no image
+if (profileInput && confirmBtn) {
+  confirmBtn.disabled = !profileInput.files.length;
+
+  // Listen for changes on the file input
+  profileInput.addEventListener('change', () => {
+    confirmBtn.disabled = !profileInput.files.length; // enable if a file is selected
+  });
+}
+
+
+const employmentStatusEl = document.getElementById('employmentStatus');
+const yearsOfServiceEl = document.getElementById('yearsOfServiceNum'); // adjust if needed
+
+
+
+// Confirm click
+confirmBtn?.addEventListener("click", async () => {
+  const employmentStatus = employmentStatusEl?.value?.trim() || "";
+  const yearsOfService = yearsOfServiceEl?.value?.trim() || "";
+
+  // Validate inputs
+  if (!employmentStatus) {
+    alert("Please select your Employment Status.");
+    return;
+  }
+
+  if (!yearsOfService) {
+    alert("Please enter Years of Service.");
+    return;
+  }
+
+  try {
+    const res = await fetch("/api/fullInformation/confirm", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        employmentStatus,
+        yearsOfService,
+      }),
+    });
+
+    const data = await res.json();
+
+    // SUCCESS
+    if (res.ok && data.success) {
+      showNotification("✅ Profile confirmed", "success");
+
+      // Hide confirm button permanently
+      confirmBtn.disabled = true;
+      confirmBtn.dataset.confirmed = "true";
+      confirmBtn.style.display = "none";
+
+      // Hide the notice text
+      const notice = document.getElementById("profileNotice");
+      if (notice) notice.style.display = "none";
+
+      // Close modal cleanly
+      const modalEl = document.getElementById("modalProfile");
+      const modalObj =
+        bootstrap.Modal.getInstance(modalEl) ||
+        new bootstrap.Modal(modalEl);
+
+      modalObj.hide();
+
+      // Remove any left modal backdrops
+      document
+        .querySelectorAll(".modal-backdrop")
+        .forEach((b) => b.remove());
+
+      return;
+    }
+
+    // ERROR returned from backend
+    alert(data.error || "Please complete your profile first.");
+  } catch (err) {
+    console.error("❌ Confirm error:", err);
+    alert("Server error while confirming profile.");
+  }
+});
+
+
+
+
+// ====== Profile Modal JS ======
+
+// ======================
+// Update Confirm Button Status
+// ======================
+function updateConfirmBtnStatus() {
+  const picSrc = document.getElementById("modalProfilePic")?.src || "";
+  const employmentStatus = document.getElementById("employmentStatus")?.value.trim();
+  const yosNum = document.getElementById("yearsOfServiceNum")?.value.trim();
+  const yosUnit = document.getElementById("yearsOfServiceUnit")?.value;
+  const confirmBtn = document.getElementById("confirmProfileBtn");
+  const notice = document.getElementById("profileNotice");
+
+  if (!confirmBtn || !notice) return;
+
+  const isConfirmed = confirmBtn.dataset.confirmed === "true";
+  const picValid = picSrc && !picSrc.includes("default-profile.png");
+  const employmentValid = employmentStatus && yosNum && yosUnit;
+
+  // ONLY enable Confirm if Save was clicked (controlled externally)
+  // confirmBtn.disabled will be set in Save handler
+
+  // Update notice messages independently
+  if (!picValid) {
+    notice.textContent = "⚠️ Please upload your profile picture.";
+    notice.style.display = "block";
+  } else if (!employmentValid) {
+    notice.textContent = "⚠️ Please fill Employment Status and Years of Service.";
+    notice.style.display = "block";
+  } else if (!isConfirmed) {
+    notice.textContent = "✅ All fields completed.";
+    notice.style.display = "block";
+  } else {
+    notice.style.display = "none";
+  }
+}
+
+// --- Example Save Button Handler ---
+document.getElementById("saveBtn")?.addEventListener("click", () => {
+  const confirmBtn = document.getElementById("confirmProfileBtn");
+
+  // Enable Confirm after Save click
+  confirmBtn.disabled = false;
+
+  // Update notice one last time
+  updateConfirmBtnStatus();
+});
+
+
+function enforceProfileModalFlow(user) {
+  const modalEl = document.getElementById("modalProfile");
+  const confirmBtn = document.getElementById("confirmProfileBtn");
+  const notice = document.getElementById("profileNotice");
+  const saveBtn = document.getElementById("saveBtn");
+
+  if (!user || !modalEl || !confirmBtn || !notice || !saveBtn) return;
+
+  // Already confirmed → modal can be opened manually, no auto-show
+  if (user.profileConfirmed === 1) {
+    confirmBtn.style.display = "none";
+    notice.style.display = "none";
+    modalEl.querySelector(".btn-close")?.classList.remove("d-none");
+    return; // do not auto-show
+  }
+
+  // New user → auto-show modal and cannot close
+  const modalObj = new bootstrap.Modal(modalEl, { backdrop: "static", keyboard: false });
+  modalObj.show();
+  modalEl.querySelector(".btn-close")?.classList.add("d-none");
+
+  // Show Confirm button, disabled initially
+  confirmBtn.style.display = "inline-block";
+  confirmBtn.disabled = true;
+  notice.style.display = "block";
+  notice.textContent = "⚠️ Please upload your profile picture and fill employment info, then click Save.";
+
+  // Enable Confirm only after Save
+  saveBtn.addEventListener("click", () => {
+    confirmBtn.disabled = false;
+    notice.textContent = "✅ Profile saved!";
+  });
+
+  // Prevent closing modal if not confirmed
+  modalEl.addEventListener("hide.bs.modal", (event) => {
+    if (confirmBtn.dataset.confirmed !== "true") {
+      event.preventDefault();
+      notice.textContent = "⚠️ Please complete your profile before closing.";
+      notice.style.display = "block";
+    }
+  });
+
+  // Confirm button click
+  confirmBtn.addEventListener("click", async () => {
+    confirmBtn.disabled = true;
+    confirmBtn.dataset.confirmed = "true";
+    notice.style.display = "none";
+    user.profileConfirmed = 1;
+
+    // Make modal closable manually
+    modalEl.setAttribute("data-bs-backdrop", "true");
+    modalEl.setAttribute("data-bs-keyboard", "true");
+    modalEl.querySelector(".btn-close")?.classList.remove("d-none");
+
+    showNotification("✅ Profile confirmed! You can now open the modal manually.", "success");
+
+    // Hide modal after confirmation
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+    modalInstance?.hide();
+    document.querySelectorAll(".modal-backdrop").forEach(b => b.remove());
+  });
+}
+
+
+
+// ======================
+// Run on page load
+// ======================
+async function initProfileFlow() {
+  try {
+    const res = await fetch("/api/fullInformation/me", { credentials: "include" });
+    if (!res.ok) return;
+
+    const user = await res.json();
+    if (!user || !user.userName) return;
+
+    enforceProfileModalFlow(user);
+  } catch (err) {
+    console.error("❌ Failed to load profile for modal flow:", err);
+  }
+}
+
+initProfileFlow();
+
+
+
+
+// ====== Auto-save Employment Status & Years of Service ======
+async function saveExtraFields() {
+  const employmentStatus = document.getElementById("employmentSelect")?.value.trim();
+  const yosNum = document.getElementById("yearsOfServiceNum")?.value.trim();
+  const yosUnit = document.getElementById("yearsOfServiceUnit")?.value;
+
+  // Only save if at least one field is filled
+  if (!employmentStatus && !yosNum && !yosUnit) return;
+
+  try {
+    const payload = {
+      employmentStatus: employmentStatus || null,
+      yearsOfService: yosNum ? parseInt(yosNum, 10) : null,
+      yearsOfServiceUnit: yosUnit || null
+    };
+
+    const res = await fetch('/api/fullInformation/save-extra', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      console.error("❌ Failed saving extra fields:", data.error || "Unknown error");
+    }
+  } catch (err) {
+    console.error("❌ Error saving extra fields:", err);
+  }
+
+  // Recheck Confirm button
+  updateConfirmBtnStatus();
+}
+
+// Listen for changes
+document.getElementById("employmentSelect")?.addEventListener("change", saveExtraFields);
+document.getElementById("yearsOfServiceNum")?.addEventListener("input", saveExtraFields);
+document.getElementById("yearsOfServiceUnit")?.addEventListener("change", saveExtraFields);
+
+
+// ====== Profile Picture Upload Handler ======
+document.getElementById('uploadProfilePic')?.addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const MAX_SIZE_MB = 5;
+  if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+    showNotification(`❌ File too large! Max size is ${MAX_SIZE_MB}MB.`, 'error');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('profilePic', file);
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const url = e.target.result;
+    document.getElementById('modalProfilePic').src = url;
+    document.getElementById('profilePic').src = url;
+    document.getElementById('profilePicSmall').src = url;
+  };
+  reader.readAsDataURL(file);
+
+  try {
+    const res = await fetch('/api/fullInformation/upload-picture', { 
+      method: 'POST', 
+      body: formData, 
+      credentials: 'include' 
+    });
+
+    const data = await res.json();
+    if (data.success && data.imageUrl) {
+      // Update localStorage
+      let user = JSON.parse(localStorage.getItem("user") || "{}");
+      user.profilePic = data.imageUrl;
+      localStorage.setItem("user", JSON.stringify(user));
+
+      // Unlock modal closing
+      const profileModalEl = document.getElementById("modalProfile");
+      profileModalEl.removeAttribute("data-bs-backdrop");
+      profileModalEl.removeAttribute("data-bs-keyboard");
+      profileModalEl.querySelector(".btn-close")?.classList.remove("d-none");
+
+      // Hide notice
+      document.getElementById("profileNotice").style.display = "none";
+
+      // ✅ Update Confirm button (checks all required fields)
+      updateConfirmBtnStatus();
+
+      showNotification('✅ Profile picture updated!', 'success');
+    } else {
+      showNotification('❌ Upload failed', 'error');
+    }
+  } catch (err) {
+    console.error(err);
+    showNotification('❌ Server error while uploading', 'error');
+  }
+});
+
+// 🔒 Safeguard: Prevent closing if still default pic
+document.getElementById("modalProfile").addEventListener("hide.bs.modal", (event) => {
+  const pic = document.getElementById("modalProfilePic").src;
+  if (pic.includes("default-profile.png")) {
+    event.preventDefault();
+    const notice = document.getElementById("profileNotice");
+    notice.style.display = "block";
+    notice.textContent = "⚠️ Please upload a profile picture before closing.";
+  }
+});
+
+
+  // --- My Applications open handler (Desktop + Mobile)
+  ['openApplicationsFromSidebar', 'openApplicationsFromSidebarMobile'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', e => {
+      e.preventDefault();
+      openApplicationsModal();
+
+      const sidebar = bootstrap.Offcanvas.getInstance(document.getElementById('mobileSidebar'));
+      sidebar?.hide();
+    });
+  });
+
+    // Mens basketball open
+    document.getElementById('teamName')?.addEventListener('input', (e) => validateTeamName(e.target));
+  });
+
+  // ------------------------------
+  // LOAD ANNOUNCEMENTS / EVENTS / CAREERS
+  // ------------------------------
+  async function loadIdAnnouncements() {
+    const container = document.getElementById('idAnnouncementList');
+    container.innerHTML = 'Loading...';
+    try {
+      const res = await fetch('/api/admin/id-announcements');
+      if (!res.ok) throw new Error('Failed to load Announcements');
+      const { announcements } = await res.json();
+      container.innerHTML = (announcements && announcements.length) ? announcements.map(a => {
+        return `<div class="mb-2"><div class="small badge-custom">ID ANNOUNCEMENT</div><div class="fw-semibold">${escapeHtml(a.title || '')}</div><div class="small text-muted">${new Date(a.datePosted).toLocaleDateString()}</div></div><div class="small-muted mt-1" style="text-align: justify;">${a.description}</div>`;
+      }).join('') : '<div>No announcements found.</div>';
+    } catch (err) {
+      console.error(err);
+      container.innerHTML = '<div class="text-danger">Failed to load announcements</div>';
+    }
+  }
+
+  async function loadEvents() {
+    const container = document.getElementById('eventList');
+    container.innerHTML = 'Loading...';
+    try {
+      const res = await fetch('/api/events');
+      if (!res.ok) throw new Error('Failed to load events');
+      const { events } = await res.json();
+      container.innerHTML = (events && events.length) ? events.map(e => {
+        return `<div class="mb-2"><div class="small badge-custom">EVENT</div><div class="fw-semibold">${escapeHtml(e.title || '')}</div><div class="small text-muted">${new Date(e.datePosted).toLocaleDateString()}</div></div>`;
+      }).join('') : '<div>No announcements found.</div>';
+    } catch (err) {
+      console.error(err);
+      container.innerHTML = '<div class="text-danger">Failed to load events</div>';
+    }
+  }
+
+  async function loadCareers() {
+    const container = document.getElementById('careerList');
+    container.innerHTML = 'Loading...';
+    try {
+      const role = sessionStorage.getItem("userRole");
+      let careersUrl = (role === "admin") ? "/api/careers/all" : (role === "employer") ? "/api/careers" : "/api/careers/public";
+      const res = await fetch(careersUrl);
+      if (!res.ok) throw new Error('Failed to load careers');
+      const { careers } = await res.json();
+      container.innerHTML = (careers && careers.length) ? careers.slice(0, 10).map(c => {
+        return `<div class="mb-2"><div class="small badge-custom">CAREER</div><div class="fw-semibold">${escapeHtml(c.title || '')}</div><div class="small text-muted">${new Date(c.datePosted).toLocaleDateString()}</div></div>`;
+      }).join('') : '<div>No announcements found.</div>';
+    } catch (err) {
+      console.error(err);
+      container.innerHTML = '<div class="text-danger">Failed to load careers</div>';
+    }
+  }
+
+  // ------------------------------
+  // FEED: combined events + careers with countdown
+  // ------------------------------
+function parseDate(input) {
+  if (!input) return null;
+
+  // Make sure it's always treated consistently (like admin page)
+  const s = String(input).trim();
+  const dateStr = s.endsWith('Z') ? s : s + 'Z'; // assume UTC if missing
+  const d = new Date(dateStr);
+
+  return isNaN(d.getTime()) ? null : d;
+}
+
+
+async function loadFeed() {
+  const container = document.getElementById('feed');
+  container.innerHTML = 'Loading feed...';
+
+  try {
+    const role = sessionStorage.getItem('userRole');
+    const careersUrl = role === 'employer' ? '/api/careers' : '/api/careers/public';
+
+    const [eventsRes, careersRes] = await Promise.all([
+      fetch('/api/events'),
+      fetch(careersUrl)
+    ]);
+
+    if (!eventsRes.ok || !careersRes.ok) throw new Error('Failed to fetch feed');
+
+    const { events } = await eventsRes.json();
+    const { careers } = await careersRes.json();
+
+    // ✅ Sort feed
+    const feed = [
+      ...(events || []).map(e => ({ ...e, type: 'Event' })),
+      ...(careers || []).map(c => ({ ...c, type: 'Career' }))
+    ].sort((a, b) => {
+      function getDeadline(post) {
+        if (post.type === 'Career') {
+          const posted = parseDate(post.datePosted) || new Date();
+          return new Date(posted.getTime() + 5 * 24 * 60 * 60 * 1000);
+        } else if (post.type === 'Event') {
+          return parseDate(post.eventDateTime) || parseDate(post.datePosted);
+        }
+        return null;
+      }
+
+      const now = Date.now();
+      const aDeadline = getDeadline(a);
+      const bDeadline = getDeadline(b);
+
+      const aClosed = aDeadline && aDeadline.getTime() < now;
+      const bClosed = bDeadline && bDeadline.getTime() < now;
+
+      if (aClosed !== bClosed) return aClosed ? 1 : -1;
+      return new Date(b.datePosted) - new Date(a.datePosted);
+    });
+
+    // ✅ Render feed
+    container.innerHTML = feed.map((post, idx) => {
+      const imgSrc = post.image || "";
+      const extraInfo =
+        post.type === 'Event'
+          ? `🎉 Event: ${escapeHtml(post.location || 'N/A')}`
+          : `🏢 Company: ${escapeHtml(post.link || 'N/A')}`;
+
+      let deadlineDate = null;
+      if (post.type === 'Career') {
+        const posted = parseDate(post.datePosted) || new Date();
+        deadlineDate = new Date(posted.getTime() + 5 * 24 * 60 * 60 * 1000);
+      } else if (post.type === 'Event') {
+        deadlineDate = parseDate(post.eventDateTime) || parseDate(post.datePosted);
+      }
+      const deadlineMs = deadlineDate ? deadlineDate.getTime() : '';
+
+return `
+  <div class="feed-card" id="feed-card-${post.id}">
+    <!-- Header -->
+    <div class="feed-header d-flex justify-content-between align-items-start mb-2">
+      <div class="d-flex align-items-center">
+        <img src="Logo2.png" alt="Logo2" class="rounded-circle me-2" style="width:40px; height:40px; object-fit:cover;">
+        <div>
+          <div class="fw-bold">TUP Cavite Alumni Association</div>
+          <small class="text-muted">Posted: ${new Date(post.datePosted).toLocaleString()}</small>
+        </div>
+      </div>
+      <div>
+        ${post.type === 'Career'
+          ? `<span class="badge bg-success">Career</span>`
+          : `<span class="badge bg-info">Event</span>`}
+      </div>
+    </div>
+
+    <!-- Image -->
+    ${imgSrc ? `<img class="feed-img" src="${imgSrc}" alt="" onerror="this.style.display='none'">` : ''}
+
+    <!-- Content -->
+    <div class="fw-bold mt-2" style="text-align:justify; word-break:break-word; white-space:pre-line;">
+      ${escapeHtml((post.title || '').toUpperCase())}
+    </div>
+    <p class="mb-1" style="text-align:justify; word-break:break-word; white-space:pre-line;">
+      ${escapeHtml(post.description || '')}
+    </p>
+    <div class="text-muted small" style="text-align:justify; word-break:break-word; white-space:pre-line;">
+      ${extraInfo}
+    </div>
+
+    <!-- Footer -->
+    <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="countdown text-muted" data-time="${deadlineMs}" id="countdown-${idx}"></span>
+      ${post.type === 'Career'
+        ? (() => {
+            const now = Date.now();
+            const isActive = deadlineMs && deadlineMs > now;
+            return `
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm ${isActive ? 'btn-primary' : 'btn-secondary'} view-requirement-btn"
+                        data-id="${post.id}"
+                        ${isActive ? '' : 'disabled'}>
+                  View Requirement
+                </button>
+                <span class="text-muted small" id="viewCount-${post.id}">
+                  ${(post.viewCount !== undefined && post.viewCount !== null) ? post.viewCount : 0} views
+                </span>
+              </div>
+            `;
+          })()
+        : `<button class="btn btn-sm btn-outline-primary register-btn" data-id="${post.id}" data-type="Event">Register</button>`}
+    </div>
+  </div>
+`;
+
+    }).join('');
+
+    // ✅ Click handler
+    container.addEventListener('click', async (e) => {
+      const viewBtn = e.target.closest('.view-requirement-btn');
+      const regBtn = e.target.closest('.register-btn');
+
+if (viewBtn) {
+  // ✅ Ignore clicks if button is already gray (btn-secondary)
+  if (viewBtn.classList.contains('btn-secondary')) return;
+
+  const id = viewBtn.dataset.id;
+  let viewed = JSON.parse(sessionStorage.getItem("viewedCareers") || "[]");
+
+  // Your existing logic...
+  if (viewed.includes(id)) {
+    const post = feed.find(p => p.id == id && p.type === 'Career');
+    if (post) openCareerSurvey(post);
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/careers/${id}/incrementView`, { method: 'POST' });
+    const data = await res.json();
+
+    if (data.success) {
+      viewed.push(id);
+      sessionStorage.setItem("viewedCareers", JSON.stringify(viewed));
+
+      const post = feed.find(p => p.id == id && p.type === 'Career');
+      if (post) post.viewCount = data.viewCount;
+
+      const viewCountEl = document.getElementById(`viewCount-${id}`);
+      if (viewCountEl) viewCountEl.textContent = `${data.viewCount} views`;
+
+      openCareerSurvey(post);
+    }
+  } catch (err) {
+    console.error("❌ Failed to increment view count:", err);
+  }
+}
+
+
+
+
+      if (regBtn) {
+        const id = regBtn.dataset.id;
+        const type = regBtn.dataset.type;
+        const post = feed.find(p => p.id == id && p.type === type);
+        if (type === 'Career') openCareerSurvey(post);
+        else openRegistrationModal(post);
+      }
+    });
+
+    // ✅ Countdown updater
+    function updateCountdowns() {
+      const now = Date.now();
+      const feedContainer = document.getElementById('feed');
+
+      document.querySelectorAll('.countdown').forEach(el => {
+        const ms = Number(el.dataset.time);
+        if (!ms || isNaN(ms)) return (el.textContent = '—');
+
+        const diff = ms - now;
+        const card = el.closest('.feed-card');
+        const btn = card?.querySelector('.register-btn');
+
+        if (!card) return;
+
+        if (diff <= 0) {
+          el.textContent = '❌ EXPIRED';
+          card.style.filter = 'grayscale(100%)';
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = '❌ EXPIRED';
+          }
+
+          // Move closed cards down
+          const cards = Array.from(feedContainer.children);
+          const activeCards = cards.filter(c => !c.style.filter || c.style.filter === '');
+          const closedCards = cards.filter(c => c.style.filter && c.style.filter.includes('grayscale'));
+          feedContainer.innerHTML = '';
+          [...activeCards, ...closedCards].forEach(c => feedContainer.appendChild(c));
+
+          return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        el.textContent = d > 0
+          ? `${d}d ${h}h ${m}m ${s}s left`
+          : `${h}h ${m}m ${s}s left`;
+      });
+    }
+
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+
+  } catch (err) {
+    console.error("❌ Failed to load feed:", err);
+    container.innerHTML = "Failed to load feed.";
+  }
+}
+
+
+  // ------------------------------
+  // REGISTRATION MODAL OPENERS
+  // ------------------------------
+function openRegistrationModal(post) {
+  if (!post || !post.title) return console.warn('Invalid post passed:', post);
+
+  const title = (post.title || '').toUpperCase();
+  const knownTitles = [
+    "MENSBASKETBALL",
+    "MEN'S BASKETBALL",
+    "HOMECOMING EVENT",
+    "SPORT FEST EVENT",
+    "SPORTS FEST",
+    "SPORT FEST",
+    "CAREER FAIR"
+  ];
+
+  // Known title cases
+  if (title === "MENSBASKETBALL" || title === "MEN'S BASKETBALL") {
+    new bootstrap.Modal(document.getElementById('mensBasketballModalBS')).show();
+  } else if (title === "HOMECOMING EVENT") {
+    new bootstrap.Modal(document.getElementById('homecomingModalBS')).show();
+  } else if (
+    title === "SPORT FEST EVENT" ||
+    title === "SPORTS FEST" ||
+    title === "SPORT FEST"
+  ) {
+    document.getElementById('sportTypeField').value = post.location || '';
+    new bootstrap.Modal(document.getElementById('sportfestModalBS')).show();
+  } else if (title === "CAREER FAIR") {
+    openCareerModal(post);
+  } else {
+    // fallback: any unknown title (admin chose Other) -> treat as Sport Fest
+    console.log('Unknown or "Other" event, opening Sport Fest modal for:', title);
+    document.getElementById('sportTypeField').value = post.location || '';
+    new bootstrap.Modal(document.getElementById('sportfestModalBS')).show();
+  }
+}
+
+
+
+// ------------------------------
+// Mens Basketball Registration
+// ------------------------------
+const mbForm = document.getElementById('mensBasketballForm');
+const membersContainer = document.getElementById('membersContainer');
+
+// Toast helper for warnings
+function showRegistrationWarning(message) {
+  showNotification(`⚠️ ${message}`, 'warning');
+}
+
+// Add member function (exposed globally)
+window.addMember = function() {
+  const container = document.getElementById('membersContainer');
+  if (!container) return;
+
+  const currentCount = container.querySelectorAll("input[name='firstName[]']").length;
+
+  // Enforce max 20
+  if (currentCount >= 20) {
+    // ensure toast container exists
+    if (!document.getElementById("toast-container")) {
+      const toastContainer = document.createElement("div");
+      toastContainer.id = "toast-container";
+      toastContainer.style.position = "fixed";
+      toastContainer.style.top = "80px";
+      toastContainer.style.right = "20px";
+      toastContainer.style.zIndex = "2000";
+      toastContainer.style.display = "flex";
+      toastContainer.style.flexDirection = "column";
+      toastContainer.style.gap = "8px";
+      document.body.appendChild(toastContainer);
+    }
+    showNotification(`⚠️ Maximum 20 members allowed. Currently added: ${currentCount}`, 'warning');
+    return;
+  }
+
+  const div = document.createElement('div');
+  div.className = 'member mb-2 d-flex gap-2';
+  div.innerHTML = `
+    <input type="text" name="firstName[]" placeholder="First Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+    <input type="text" name="middleInitial[]" placeholder="M.I." maxlength="2" class="form-control" oninput="validateMiddleInitial(this)">
+    <input type="text" name="lastName[]" placeholder="Last Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+  `;
+  container.appendChild(div);
+
+  const newCount = container.querySelectorAll("input[name='firstName[]']").length;
+  showNotification(`Members added: ${newCount}`, 'info');
+};
+
+
+// Handle form submission
+mbForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const teamName = document.getElementById('teamName').value.trim();
+  const ageRange = document.getElementById('ageRange').value.trim();
+
+  const firstNames = membersContainer.querySelectorAll("input[name='firstName[]']");
+  const middleInitials = membersContainer.querySelectorAll("input[name='middleInitial[]']");
+  const lastNames = membersContainer.querySelectorAll("input[name='lastName[]']");
+  const players = [];
+
+  firstNames.forEach((input, i) => {
+    if (input.value.trim() || (lastNames[i] && lastNames[i].value.trim())) {
+      players.push({ 
+        firstName: input.value.trim(), 
+        middleInitial: middleInitials[i].value.trim(), 
+        lastName: lastNames[i].value.trim() 
+      });
+    }
+  });
+
+
+
+  // Minimum and maximum player checks
+  if (players.length < 10) { 
+    showRegistrationWarning(`You need at least 10 members. Currently added: ${players.length}`); 
+    return; 
+  }
+  if (players.length > 20) { 
+    showRegistrationWarning(`Maximum 20 members allowed. Currently added: ${players.length}`); 
+    return; 
+  }
+
+  const payload = { teamName, ageRange, players };
+
+  try {
+    const res = await fetch('/api/sportfest/mensBasketball', { 
+      method: 'POST', 
+      headers: { 'Content-Type': 'application/json' }, 
+      body: JSON.stringify(payload) 
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to register');
+
+    showNotification(`✅ Team registered successfully! Players: ${data.playerCount || players.length}`, 'success');
+
+    // Close modal, reset form, clear members
+    bootstrap.Modal.getInstance(document.getElementById('mensBasketballModalBS'))?.hide();
+    mbForm.reset();
+    membersContainer.innerHTML = `
+      <div class="member mb-2 d-flex gap-2">
+        <input type="text" name="firstName[]" placeholder="First Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+        <input type="text" name="middleInitial[]" placeholder="M.I." maxlength="2" class="form-control" oninput="validateMiddleInitial(this)">
+        <input type="text" name="lastName[]" placeholder="Last Name" maxlength="20" class="form-control" required oninput="validateName(this)">
+      </div>
+    `;
+  } catch (err) {
+    console.error(err);
+    showNotification('❌ Error: ' + (err.message || err), 'error');
+  }
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+
+// -----------------------------
+// Prefill User Info
+// -----------------------------
+function prefillUserInfo() {
+  const form = document.getElementById('careerSurveyForm');
+  if (!form) return;
+
+  form.firstName.value = sessionStorage.getItem("firstName") || '';
+  form.lastName.value = sessionStorage.getItem("lastName") || '';
+
+  form.firstName.readOnly = true;
+  form.lastName.readOnly = true;
+}
+});
+
+
+
+  // ------------------------------
+  // HOMECOMING form submit
+  // ------------------------------
+let gcashEnabled = true;
+let gcashImage = null;
+
+// ✅ Fetch GCash status and image from backend
+async function fetchGcashData() {
+  try {
+    const res = await fetch('/api/gcash');
+    if (!res.ok) throw new Error('Failed to load GCash info');
+    const data = await res.json();
+    gcashEnabled = data.enabled === 1;
+    gcashImage = data.image ? `data:image/png;base64,${data.image}` : null;
+    console.log("📲 GCash:", gcashEnabled ? "Enabled" : "Disabled");
+  } catch (err) {
+    console.error('❌ GCash fetch failed:', err);
+    gcashEnabled = false;
+  }
+}
+
+// ✅ Called when user clicks the GCash payment button
+async function openGcashModal() {
+  if (gcashImage === null && gcashEnabled === null) {
+    await fetchGcashData(); // lazy load only when first opened
+  }
+
+  if (!gcashEnabled) {
+    showNotification('❌ GCash payment option is currently disabled by admin.', 'error');
+    return;
+  }
+
+  const container = document.getElementById('modalImageContainer');
+  container.innerHTML = gcashImage
+    ? `<img src="${gcashImage}" alt="GCash QR" style="max-width:100%;"/>`
+    : 'No GCash image uploaded yet.';
+
+  new bootstrap.Modal(document.getElementById('gcashModalBS')).show();
+}
+
+// ✅ Homecoming form submission
+document.getElementById('homecomingForm')?.addEventListener('submit', async function(ev) {
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  const addon = fd.get('addon');
+
+  const receiptFile = fd.get('receipt');
+  const maxSize = 25 * 1024 * 1024; // 20MB
+
+  // ⛔ If add-on requires receipt, validate it
+  if (addon === '100' || addon === '500') {
+    if (!gcashEnabled) {
+      showNotification('❌ Registration blocked: GCash payment disabled.', 'error');
+      return;
+    }
+
+    if (!receiptFile?.name) {
+      showNotification('❌ Receipt is required for selected add-on', 'error');
+      return;
+    }
+
+    // ⛔ Check receipt size BEFORE uploading
+    if (receiptFile.size > maxSize) {
+      showNotification('⚠️ Image too large. Max allowed size is 25MB.', 'error');
+      return;
+    }
+  }
+
+  try {
+    const res = await fetch('/api/homeregs', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Server error');
+
+    showNotification('🎉 Registration successful!', 'success');
+    bootstrap.Modal.getInstance(document.getElementById('homecomingModalBS')).hide();
+    ev.target.reset();
+  } catch (err) {
+    console.error(err);
+    showNotification('❌ Registration Failed!!');
+  }
+});
+
+// ✅ Load GCash info as soon as page loads
+window.addEventListener('DOMContentLoaded', fetchGcashData);
+
+  // ------------------------------
+  // SPORTFEST form
+  // ------------------------------
+  document.getElementById('sportfestForm')?.addEventListener('submit', async function(ev) {
+    ev.preventDefault();
+    const data = new FormData(ev.target);
+    const payload = {
+      firstName: data.get('firstName')?.trim(),
+      middleName: data.get('middleInitial')?.trim() || '',
+      lastName: data.get('lastName')?.trim(),
+      gender: data.get('sex')?.trim(),
+      extension: data.get('extension')?.trim() || '',
+      yearGraduated: data.get('batch')?.trim() || '',
+      sportType: data.get('sportType')?.trim() || ''
+    };
+    if (!payload.firstName || !payload.lastName || !payload.gender || !payload.sportType) {
+      return showNotification('❌ Please complete all required fields.', 'error');
+    }
+    try {
+      const res = await fetch('/api/allsport/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Server error');
+      showNotification('🎉 Sportfest registration successful!', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('sportfestModalBS')).hide();
+      ev.target.reset();
+    } catch (err) {
+      console.error(err);
+      showNotification('❌ Error: ' + (err.message || err), 'error');
+    }
+  });
+
+  // ------------------------------
+  // ID REQUEST submit
+  // ------------------------------
+
+// Auto-fill when modal opens
+const idRequestModal = document.getElementById('idRequestModalBS');
+idRequestModal.addEventListener('show.bs.modal', async function () {
+  try {
+    const res = await fetch('/api/fullInformation/me');
+    const user = await res.json();
+    if (!res.ok) throw new Error(user.error || "Failed to fetch user info");
+
+    // Full Name
+    const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ');
+    document.getElementById('fullName').value = (fullName || '').toUpperCase();
+
+    // Major
+    document.getElementById('degree').value = (user.major || '').toUpperCase();
+
+    // Year Graduated
+    document.getElementById('yearGraduated').value = (user.graduated || '').toString().toUpperCase();
+
+    // Student No
+    document.getElementById('studentNo').value = (user.studentNo || '').toString().toUpperCase();
+
+    // Phone No
+    document.getElementById('idRequestPhoneNo').value = (user.phoneNo || '').toUpperCase();
+
+    // Email
+    document.getElementById('email').value = (user.personalEmail || '').toUpperCase();
+
+  } catch (err) {
+    console.error("❌ Could not load ID request user info:", err);
+  }
+});
+
+async function submitIdRequestForm() {
+  const form = document.getElementById('idRequestForm');
+  const instructionsDiv = document.getElementById('idRequestInstructions');
+
+  // ✅ Get user info from server session
+  let userName;
+  try {
+    const sessionRes = await fetch('/api/session/user', { credentials: 'include' });
+    if (!sessionRes.ok) {
+      showNotification('⚠️ No active user session found. Please log in first.', 'warning');
+      return;
+    }
+    const sessionData = await sessionRes.json();
+    userName = sessionData.userName;
+  } catch (err) {
+    console.error('❌ Error fetching session:', err);
+    showNotification('⚠️ No active user session found. Please log in first.', 'warning');
+    return;
+  }
+
+  try {
+    // Step 1: Check existing request status
+    const checkRes = await fetch(`/api/requests/user/byusername/${encodeURIComponent(userName)}`, { credentials: 'include' });
+    if (!checkRes.ok) throw new Error('Failed to check existing request.');
+
+    const existingRequest = await checkRes.json();
+
+    const blockedStatuses = ['PENDING', 'ACCEPTED - PENDING', 'RELEASING'];
+    if (existingRequest && blockedStatuses.includes(existingRequest.status)) {
+      showNotification(
+        `⚠️ You already have a request with status "${existingRequest.status}". Please wait until it is released before submitting another.`,
+        'warning'
+      );
+      return;
+    }
+
+    // Step 2: Submit the form
+    const fd = new FormData(form);
+    const file = fd.get('idImage');
+    if (!file || !file.type.startsWith('image/')) {
+      showNotification('⚠️ Please upload a valid image file (JPG, PNG, JPEG).', 'warning');
+      return;
+    }
+
+    const res = await fetch('/api/requests/add', { method: 'POST', body: fd, credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Unknown error');
+
+    showNotification('✅ Submission Successful!', 'success');
+
+    form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = true);
+    form.querySelector('.btn.btn-primary').disabled = true;
+
+    instructionsDiv.style.display = 'block';
+    instructionsDiv.innerHTML = `
+      <h5>✅ Request Submitted Successfully!</h5>
+      <p>Your ID request has been recorded and is now pending verification.</p>
+      <ul>
+        <li>📌 Please wait for your request to be processed by the administrator.</li>
+        <li>⏳ Processing may take a few business days depending on the volume of requests.</li>
+        <li>📧 You may receive updates via your registered email address: <b>${document.getElementById('email').value}</b>.</li>
+        <li>🔎 You can also check your request status anytime in the <b>"ID Request Status"</b> section.</li>
+        <li>🚫 Do not submit multiple requests for the same ID, as duplicates may delay processing.</li>
+      </ul>
+      <p>Thank you for your cooperation!</p>
+    `;
+  } catch (err) {
+    console.error('❌ ID Request failed:', err);
+    showNotification('❌ Submission failed: ' + (err.message || 'Unknown error'), 'error');
+  }
+}
+
+
+
+
+
+
+// ======================
+// Load Profile Data
+// ======================
+// ======================///
+// Confirm Button Logic
+// // ======================
+// function updateConfirmBtnStatus() {
+//   const pic = document.getElementById("modalProfilePic")?.src || "";
+//   const employmentStatus = document.getElementById("employmentSelect")?.value.trim();
+//   const yosNum = document.getElementById("yearsOfServiceNum")?.value.trim();
+//   const yosUnit = document.getElementById("yearsOfServiceUnit")?.value;
+//   const confirmBtn = document.getElementById('confirmProfileBtn');
+
+//   if (!confirmBtn) return;
+
+//   const picValid = pic && !pic.includes("default-profile.png");
+//   const allFieldsValid = employmentStatus && yosNum && yosUnit;
+
+//   // Enable confirm only if picture and employment fields are valid
+//   confirmBtn.disabled = !(picValid && allFieldsValid);
+// }
+
+// // ======================
+// // Global: store profile for edit mode
+// // ======================
+// window.profileData = {};
+
+
+// ======================
+// Load Profile Data
+// ======================
+async function loadProfileData() {
+  try {
+    const res = await fetch('/api/fullInformation/me', { credentials: 'include', cache: 'no-store' });
+    if (!res.ok) throw new Error('Failed to load profile');
+    const data = await res.json();
+    if (!data || !data.userName) return;
+
+    window.profileData = data; // Store globally
+
+    // Profile picture
+    const pic = data.profilePic || '/public/images/default-profile.png';
+    ["profilePic", "profilePicSmall", "modalProfilePic"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.src = pic;
+    });
+
+    // Full Name
+    const fullName = ([data.firstName, data.lastName].filter(Boolean).join(' ') || 'No Name').toUpperCase();
+    const nameIds = ['name', 'displayName'];
+    nameIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = fullName;
+    });
+
+    // Basic info
+    const setValueIfExists = (id, value) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if ('value' in el) el.value = value || '';
+      else el.textContent = value || '-';
+    };
+
+    setValueIfExists('userName', data.userName);
+    setValueIfExists('personalEmail', data.personalEmail);
+    setValueIfExists('phoneNo', data.phoneNo);
+    setValueIfExists('civilStatus', data.civilStatus);
+    setValueIfExists('gender', data.gender);
+    setValueIfExists('dateBirth', data.dateBirth ? new Date(data.dateBirth).toISOString().slice(0, 10) : '');
+    setValueIfExists('major', data.major);
+    setValueIfExists('yearStarted', data.yearStarted);
+    setValueIfExists('graduated', data.graduated);
+
+    // Employment status
+    const employmentDisplay = document.getElementById("employmentStatusDisplay");
+    const employmentSelect = document.getElementById("employmentStatus");
+if (employmentDisplay && employmentSelect) {
+  if (data.employmentStatus && data.employmentStatus !== "Not Set") {
+    employmentDisplay.textContent = data.employmentStatus;
+    employmentDisplay.style.display = 'inline';
+    employmentSelect.style.display = 'none';
+    employmentSelect.disabled = true;
+  } else {
+    employmentDisplay.style.display = 'none';
+    employmentSelect.style.display = 'inline';
+    employmentSelect.disabled = true; // <-- disable until Edit clicked
+  }
+}
+
+    // Years of service
+    const yosDisplay = document.getElementById("yearsOfServiceDisplay");
+    const yosNum = document.getElementById("yearsOfServiceNum");
+    const yosUnit = document.getElementById("yearsOfServiceUnit");
+if (yosDisplay && yosNum && yosUnit) {
+  if (data.yearsOfService) {
+    const parts = data.yearsOfService.split(" ");
+    yosNum.value = parts[0] || '';
+    yosUnit.value = parts[1] || 'years';
+    yosDisplay.textContent = data.yearsOfService;
+    yosDisplay.style.display = 'inline';
+    yosNum.style.display = 'none';
+    yosUnit.style.display = 'none';
+  } else {
+    yosDisplay.style.display = 'none';
+    yosNum.style.display = 'inline';
+    yosUnit.style.display = 'inline';
+    yosNum.disabled = yosUnit.disabled = true; // <-- disable until Edit clicked
+  }
+}
+
+    // Extra employment fields (position, company, industry, etc.)
+    if (typeof renderExtraEmploymentFields === 'function') {
+      renderExtraEmploymentFields(data);
+    }
+
+  } catch (err) {
+    console.error('Error loading profile:', err);
+  }
+}
+
+
+// ======================
+// Render Extra Employment Fields (Read-only)
+// ======================
+function renderExtraEmploymentFields(data) {
+  const extraDiv = document.getElementById("employmentExtraFields");
+  if (!extraDiv) return;
+
+  extraDiv.innerHTML = "";
+
+  switch(data.employmentStatus) {
+    case "Employed":
+      if (data.position) {
+        extraDiv.innerHTML += `<label class="form-label">Current Position</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.position}" disabled>`;
+      }
+      if (data.company) {
+        extraDiv.innerHTML += `<label class="form-label">Company</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.company}" disabled>`;
+      }
+      if (data.industry) {
+        extraDiv.innerHTML += `<label class="form-label">Industry</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.industry}" disabled>`;
+      }
+      break;
+
+    case "Unemployed":
+      if (data.unemployedReason) {
+        extraDiv.innerHTML = `<label class="form-label">Reason for Unemployment</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.unemployedReason}" disabled>`;
+      }
+      break;
+
+    case "Underemployed":
+      if (data.underemployedJob) {
+        extraDiv.innerHTML = `<label class="form-label">Current Part-Time / Temporary Work</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.underemployedJob}" disabled>`;
+      }
+      break;
+
+    case "Self-Employed":
+      if (data.selfBusiness) {
+        extraDiv.innerHTML += `<label class="form-label">Business Name</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.selfBusiness}" disabled>`;
+      }
+      if (data.selfRole) {
+        extraDiv.innerHTML += `<label class="form-label">Role / Position</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.selfRole}" disabled>`;
+      }
+      if (data.selfIndustry) {
+        extraDiv.innerHTML += `<label class="form-label">Industry</label>
+        <input type="text" class="form-control form-control-sm mb-2" value="${data.selfIndustry}" disabled>`;
+      }
+      break;
+
+    default:
+      extraDiv.style.display = 'none';
+      return;
+  }
+
+  // Hide container if no fields rendered
+  extraDiv.style.display = extraDiv.innerHTML ? 'block' : 'none';
+}
+
+function enableEdit() {
+  const picSrc = document.getElementById("modalProfilePic")?.src || "";
+  if (!picSrc || picSrc.includes("default-profile.png")) {
+    // Optional: show a notice
+    const notice = document.getElementById("profileNotice");
+    if (notice) {
+      notice.textContent = "⚠️ Please upload a profile picture first.";
+      notice.style.display = "block";
+    }
+    return; // Stop enabling edit
+  }
+
+  // Existing code
+  toggleToInput("personalEmail", "editPersonalEmail");
+  toggleToInput("phoneNo", "editPhoneNo");
+  toggleToInput("civilStatus", "editCivilStatus");
+
+  const empDisplay = document.getElementById("employmentStatusDisplay");
+  const empSelect = document.getElementById("employmentStatus");
+  if (empDisplay && empSelect) {
+    empSelect.disabled = false; // Enable select
+    empSelect.style.display = "inline-block";
+    empSelect.value = empDisplay.textContent.trim() !== '-' ? empDisplay.textContent.trim() : '';
+    empDisplay.style.display = "none";
+  }
+
+  const yosDisplay = document.getElementById("yearsOfServiceDisplay");
+  const yosNum = document.getElementById("yearsOfServiceNum");
+  const yosUnit = document.getElementById("yearsOfServiceUnit");
+  if (yosDisplay && yosNum && yosUnit) {
+    yosNum.disabled = yosUnit.disabled = false; // Enable inputs
+    const parts = yosDisplay.textContent.trim().split(" ");
+    yosNum.value = parts[0] ? parts[0].replace(/\D/g,'') : '';
+    yosUnit.value = parts[1] || 'years';
+    yosDisplay.style.display = 'none';
+    yosNum.style.display = yosUnit.style.display = 'inline-block';
+  }
+
+  renderExtraEmploymentFieldsEditMode(window.profileData);
+
+  document.getElementById("editBtn").style.display = "none";
+  document.getElementById("saveBtn").style.display = "inline-block";
+
+  // Confirm button stays disabled until Save is clicked
+  const confirmBtn = document.getElementById("confirmProfileBtn");
+  if (confirmBtn) confirmBtn.disabled = true;
+}
+
+async function saveProfile() {
+  const inputs = [
+    'editPersonalEmail', 'editPhoneNo', 'editCivilStatus',
+    'yearsOfServiceNum', 'yearsOfServiceUnit',
+    'position', 'company', 'industry',
+    'unemployedReason', 'underemployedJob',
+    'selfBusiness', 'selfRole', 'selfIndustry'
+  ];
+
+  // Check if any visible input is empty
+  for (const id of inputs) {
+    const el = document.getElementById(id);
+    if (el && el.offsetParent !== null && !el.value.trim()) {
+      showNotification('⚠️ Please fill all required fields before saving', 'warning');
+      return false; // explicitly fail
+    }
+  }
+
+  // Collect data
+  const updatedData = {
+    personalEmail: document.getElementById('editPersonalEmail').value.trim(),
+    phoneNo: document.getElementById('editPhoneNo').value.trim(),
+    civilStatus: document.getElementById('editCivilStatus').value.trim(),
+    employmentStatus: document.getElementById('employmentStatus').value.trim(),
+    yearsOfService: document.getElementById('yearsOfServiceNum').value.trim() + ' ' +
+                    document.getElementById('yearsOfServiceUnit').value.trim(),
+    position: document.getElementById('position')?.value.trim(),
+    company: document.getElementById('company')?.value.trim(),
+    industry: document.getElementById('industry')?.value.trim(),
+    unemployedReason: document.getElementById('unemployedReason')?.value.trim(),
+    underemployedJob: document.getElementById('underemployedJob')?.value.trim(),
+    selfBusiness: document.getElementById('selfBusiness')?.value.trim(),
+    selfRole: document.getElementById('selfRole')?.value.trim(),
+    selfIndustry: document.getElementById('selfIndustry')?.value.trim()
+  };
+
+  try {
+    const res = await fetch('/api/fullInformation/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(updatedData)
+    });
+    const data = await res.json();
+    if (!data.success) {
+      showNotification('❌ Error: ' + (data.error || 'unknown'), 'error');
+      return false; // fail
+    }
+
+    // Update DOM & render read-only
+    hideInputAndShowSpan('editPersonalEmail', 'personalEmail');
+    hideInputAndShowSpan('editPhoneNo', 'phoneNo');
+    hideInputAndShowSpan('editCivilStatus', 'civilStatus');
+
+    document.getElementById("employmentStatusDisplay").textContent = updatedData.employmentStatus;
+    document.getElementById("employmentStatusDisplay").style.display = 'inline';
+    document.getElementById("employmentStatus").style.display = 'none';
+
+    document.getElementById("yearsOfServiceDisplay").textContent = updatedData.yearsOfService;
+    document.getElementById("yearsOfServiceDisplay").style.display = 'inline';
+    document.getElementById("yearsOfServiceNum").style.display = 'none';
+    document.getElementById("yearsOfServiceUnit").style.display = 'none';
+
+    renderExtraEmploymentFields(updatedData);
+
+    document.getElementById("editBtn").style.display = "inline-block";
+    document.getElementById("saveBtn").style.display = "none";
+
+    window.profileData = { ...window.profileData, ...updatedData };
+    showNotification('✅ Profile updated!', 'success');
+
+    // ✅ Only enable Confirm now
+    const confirmBtn = document.getElementById('confirmProfileBtn');
+    const notice = document.getElementById('profileNotice');
+    if (confirmBtn && notice) {
+      confirmBtn.disabled = false;
+      notice.textContent = '✅ Profile saved!';
+      notice.style.display = 'block';
+    }
+
+    return true; // success
+  } catch (err) {
+    console.error(err);
+    showNotification('Server error', 'error');
+    return false; // fail
+  }
+}
+
+
+
+// ======================
+// Extra Employment Edit Mode
+// ======================
+function renderExtraEmploymentFieldsEditMode(data) {
+  const extraDiv = document.getElementById("employmentExtraFields");
+  const status = document.getElementById("employmentStatus").value;
+  if (!extraDiv) return;
+
+  extraDiv.innerHTML = "";
+  extraDiv.style.display = "block";
+
+  if (status === "Employed") {
+    extraDiv.innerHTML = `
+      <label class="form-label">Current Position</label>
+      <input type="text" id="position" value="${data.position||''}" class="form-control form-control-sm mb-2">
+      <label class="form-label">Company</label>
+      <input type="text" id="company" value="${data.company||''}" class="form-control form-control-sm mb-2">
+      <label class="form-label">Industry</label>
+      <input type="text" id="industry" value="${data.industry||''}" class="form-control form-control-sm mb-2">
+    `;
+  } else if (status === "Unemployed") {
+    extraDiv.innerHTML = `<label class="form-label">Reason for Unemployment</label>
+      <input type="text" id="unemployedReason" value="${data.unemployedReason||''}" class="form-control form-control-sm mb-2">`;
+  } else if (status === "Underemployed") {
+    extraDiv.innerHTML = `<label class="form-label">Current Part-Time / Temporary Work</label>
+      <input type="text" id="underemployedJob" value="${data.underemployedJob||''}" class="form-control form-control-sm mb-2">`;
+  } else if (status === "Self-Employed") {
+    extraDiv.innerHTML = `
+      <label class="form-label">Business Name</label>
+      <input type="text" id="selfBusiness" value="${data.selfBusiness||''}" class="form-control form-control-sm mb-2">
+      <label class="form-label">Role / Position</label>
+      <input type="text" id="selfRole" value="${data.selfRole||''}" class="form-control form-control-sm mb-2">
+      <label class="form-label">Industry</label>
+      <input type="text" id="selfIndustry" value="${data.selfIndustry||''}" class="form-control form-control-sm mb-2">
+    `;
+  } else {
+    extraDiv.style.display = "none";
+  }
+}
+
+// ======================
+// Employment Status Change
+// ======================
+document.getElementById("employmentStatus")?.addEventListener("change", () => {
+  renderExtraEmploymentFieldsEditMode(window.profileData);
+});
+
+
+
+// ✅ Helper to hide profile info and show session warning
+function showNoSessionWarning() {
+  // Hide all profile elements
+  ['profilePic', 'profilePicSmall', 'modalProfilePic', 'name', 'nameTop', 'userName',
+   'personalEmail', 'phoneNo', 'civilStatus', 'gender', 'dateBirth', 'major',
+   'yearStarted', 'graduated', 'studentNo', 'displayName'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // Show notice
+  const modalContent = document.getElementById('modalProfileContent');
+  if (modalContent) {
+    modalContent.innerHTML = '<p class="text-danger">⚠️ No user session found. Please log in first.</p>';
+  }
+
+  const profileNotice = document.getElementById('profileNotice');
+  if (profileNotice) profileNotice.style.display = 'none';
+}
+
+
+
+/* ----------------------------------
+    Helper Functions
+----------------------------------- */
+
+
+/* ---------- small helpers ---------- */
+function toggleToInput(spanId, inputId) {
+  const span = document.getElementById(spanId);
+  const input = document.getElementById(inputId);
+  if (!span || !input) return;
+
+  input.value = span.textContent.trim() === '-' ? '' : span.textContent.trim();
+  span.style.display = 'none';
+  input.style.display = 'inline-block';
+}
+
+function hideInputAndShowSpan(inputId, spanId) {
+  const input = document.getElementById(inputId);
+  const span = document.getElementById(spanId);
+  if (!input || !span) return;
+
+  span.textContent = input.value.trim() || '-';
+  input.style.display = 'none';
+  span.style.display = 'inline';
+}
+
+
+// ------------------------------
+// Enable Confirm button after Save (new flow)
+// ------------------------------
+// ======================
+// Auto Enable/Disable Save Button
+// ======================
+function hookSaveButtonAutoToggle() {
+  const saveBtn = document.getElementById('saveBtn');
+  if (!saveBtn) return;
+
+  const requiredInputs = [
+    'editPersonalEmail', 'editPhoneNo', 'editCivilStatus',
+    'yearsOfServiceNum', 'yearsOfServiceUnit',
+    'position', 'company', 'industry',
+    'unemployedReason', 'underemployedJob',
+    'selfBusiness', 'selfRole', 'selfIndustry'
+  ];
+
+  function checkInputs() {
+    let allFilled = true;
+    for (const id of requiredInputs) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.offsetParent !== null && !el.value.trim()) {
+        allFilled = false;
+        break;
+      }
+    }
+    saveBtn.disabled = !allFilled;
+  }
+
+  // Listen to input changes
+  requiredInputs.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', checkInputs);
+    el.addEventListener('change', checkInputs);
+  });
+
+  // Call when Edit button is clicked
+  document.getElementById('editBtn')?.addEventListener('click', () => {
+    saveBtn.style.display = 'inline-block';
+    saveBtn.disabled = true; // disabled until inputs are filled
+    checkInputs();
+  });
+}
+
+// ======================
+// Enable Confirm after successful Save
+// ======================
+function hookConfirmAfterSave() {
+  const saveBtn = document.getElementById('saveBtn');
+  const confirmBtn = document.getElementById('confirmProfileBtn');
+  const notice = document.getElementById('profileNotice');
+
+  if (!saveBtn || !confirmBtn || !notice) return;
+
+  // Initially, confirm is visible but disabled
+  confirmBtn.style.display = 'inline-block';
+  confirmBtn.disabled = true;
+
+  saveBtn.addEventListener('click', async () => {
+    // Check visible inputs before save
+    const requiredInputs = [
+      'editPersonalEmail', 'editPhoneNo', 'editCivilStatus',
+      'yearsOfServiceNum', 'yearsOfServiceUnit',
+      'position', 'company', 'industry',
+      'unemployedReason', 'underemployedJob',
+      'selfBusiness', 'selfRole', 'selfIndustry'
+    ];
+
+    for (const id of requiredInputs) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.offsetParent !== null && !el.value.trim()) {
+        confirmBtn.disabled = true;
+        notice.textContent = '⚠️ Please fill all required fields before confirming.';
+        return;
+      }
+    }
+
+    // Save profile
+    try {
+      await saveProfile(); // your existing saveProfile function
+      confirmBtn.disabled = false;
+      notice.textContent = '✅ Profile saved!';
+    } catch (err) {
+      console.error(err);
+      confirmBtn.disabled = true;
+      notice.textContent = '❌ Error saving profile. Confirm button remains disabled.';
+    }
+  });
+}
+
+// ======================
+// Initialize Hooks
+// ======================
+document.addEventListener('DOMContentLoaded', () => {
+  hookSaveButtonAutoToggle();
+  hookConfirmAfterSave();
+});
+
+function hookEditButtonByPicture() {
+  const picInput = document.getElementById('modalProfilePicInput'); // your file input
+  const editBtn = document.getElementById('editBtn');
+
+  if (!picInput || !editBtn) return;
+
+  // Initially disable Edit if picture is default
+  const picEl = document.getElementById('modalProfilePic');
+  if (picEl && picEl.src.includes('default-profile.png')) {
+    editBtn.disabled = true;
+  }
+
+  // Listen for file input change
+  picInput.addEventListener('change', () => {
+    const file = picInput.files[0];
+    if (file) {
+      // Optional: show preview immediately
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        picEl.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      // Enable Edit button now
+      editBtn.disabled = false;
+    } else {
+      editBtn.disabled = true; // no file selected
+    }
+  });
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', hookEditButtonByPicture);
+
+
+  // ------------------------------
+  // APPLICATIONS modal loader
+  // ------------------------------
+async function openApplicationsModal() {
+  const modalEl = document.getElementById('applicationsModalBS');
+  const tableBody = document.getElementById('applicationsTableBody');
+  tableBody.innerHTML = '<tr><td colspan="4">Loading...</td></tr>';
+  new bootstrap.Modal(modalEl).show();
+
+  try {
+    // 1️⃣ Check session first
+    const sessionRes = await fetch('/api/session/user', { credentials: 'include' });
+    if (!sessionRes.ok) {
+      tableBody.innerHTML = '<tr><td colspan="4">⚠️ No user session found. Please log in first.</td></tr>';
+      return;
+    }
+
+    const { userName } = await sessionRes.json();
+    if (!userName) {
+      tableBody.innerHTML = '<tr><td colspan="4">⚠️ No user session found. Please log in first.</td></tr>';
+      return;
+    }
+
+    // 2️⃣ Fetch applications for logged-in user
+    const res = await fetch(`/api/applications/user/${encodeURIComponent(userName)}`, { credentials: 'include' });
+    if (!res.ok) throw new Error('Failed to fetch applications');
+
+    const apps = await res.json();
+    if (!apps.length) {
+      tableBody.innerHTML = '<tr><td colspan="4">No applications found.</td></tr>';
+      return;
+    }
+
+    // 3️⃣ Populate table
+    tableBody.innerHTML = apps.map(app => `
+      <tr>
+        <td>${escapeHtml(app.company || 'N/A')}</td>
+        <td>${escapeHtml(app.careerTitle)}</td>
+        <td>${new Date(app.dateSubmitted).toLocaleDateString()}</td>
+        <td>
+          <a href="/uploads/resumes/${escapeHtml(app.resumePath)}" target="_blank">View</a>
+        </td>
+      </tr>
+    `).join('');
+
+  } catch (err) {
+    console.error(err);
+    tableBody.innerHTML = '<tr><td colspan="4">⚠️ Error loading applications.</td></tr>';
+  }
+}
+
+
+  // ------------------------------
+  // Survey notification helper
+  // ------------------------------
+  function showSurveyNotification(message, type = 'success') {
+    const box = document.getElementById('surveyNotification');
+    const msg = document.getElementById('surveyNotificationMsg');
+    msg.innerHTML = message;
+    box.style.display = 'block';
+    setTimeout(() => { box.style.display = 'none'; }, 4000);
+  }
+
+  // ------------------------------
+  // Filter feed
+  // ------------------------------
+  function filterFeed() {
+    const query = document.getElementById('feedSearch').value.toLowerCase();
+    document.querySelectorAll('.feed-card').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(query) ? 'block' : 'none';
+    });
+  }
+  window.filterFeed = filterFeed;
+
+  // ------------------------------
+  // Misc helpers
+  // ------------------------------
+  function escapeHtml(s) { if (!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // ------------------------------
+  // Initial load
+  // ------------------------------
+ (async function init() {
+  await Promise.all([ loadIdAnnouncements(), loadEvents(), loadCareers(), loadFeed() ]);
+
+  // try to set displayName (calls /api/auth/me)
+  fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' })
+    .then(res => {
+      if (!res.ok) throw new Error('Not logged in');
+      return res.json();
+    })
+    .then(user => {
+      if (!user || !user.firstName || !user.lastName) throw new Error('No session');
+
+      document.getElementById('displayName').textContent =
+        `${(user.firstName||'').toUpperCase()} ${(user.lastName||'').toUpperCase()}`;
+    })
+    .catch(() => {
+      // No session found
+      document.getElementById('displayName').textContent = '⚠️ No user session found. Please log in first.';
+
+      // Optionally hide profile elements
+      const profileEls = [
+        'profilePic', 'profilePicSmall', 'modalProfilePic', 'name', 'nameTop',
+        'userName', 'personalEmail', 'phoneNo', 'civilStatus', 'gender',
+        'dateBirth', 'major', 'yearStarted', 'graduated', 'studentNo'
+      ];
+      profileEls.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+
+      const profileNotice = document.getElementById('profileNotice');
+      if (profileNotice) profileNotice.style.display = 'none';
+    });
+
+  // load profile async (non-blocking)
+  loadProfileData(true);
+})();
+
+
+  // expose some functions for inline handlers
+  window.openMensBasketballModal = () => new bootstrap.Modal(document.getElementById('mensBasketballModalBS')).show();
+  window.openSportfestModal = (post) => {
+    document.getElementById('sportTypeField').value = post?.location || '';
+    new bootstrap.Modal(document.getElementById('sportfestModalBS')).show();
+  };
+  window.openHomecomingModal = () => new bootstrap.Modal(document.getElementById('homecomingModalBS')).show();
+  window.openGcashModal = openGcashModal;
+
+  // Expose some utilities
+  window.formatDegree = formatDegree;
+  window.formatName = formatName;
+  window.validateTeamName = validateTeamName;
+  window.validateName = validateName;
+  window.validateAgeRange = validateAgeRange;
+  window.validateMiddleInitial = validateMiddleInitial;
+  window.validateNameC = validateNameC;
+  window.submitIdRequestForm = submitIdRequestForm;
+  window.openCareerPopup = () => new bootstrap.Modal(document.getElementById('careerSurveyModalBS')).show();
+
+  // End of module
+
+
+// ================================
+// 📌 ID Request Status (User Side)
+// ================================
+// Open ID Request Status modal (desktop)
+document.getElementById('openIdStatusSidebar')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  openIdStatusModal();
+});
+
+// Open ID Request Status modal (mobile)
+document.getElementById('openIdStatusSidebarMobile')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  openIdStatusModal();
+
+  // Close mobile sidebar if open
+  const sidebar = bootstrap.Offcanvas.getInstance(document.getElementById('mobileSidebar'));
+  sidebar?.hide();
+});
+
+// Open modal and fetch status
+async function openIdStatusModal() {
+  const modalEl = document.getElementById('idStatusModalBS');
+  const modal = new bootstrap.Modal(modalEl);
+  modal.show();
+
+  const content = document.getElementById('idRequestStatusContent');
+  content.innerHTML = 'Loading status...';
+
+  try {
+    // ✅ Get username from server session
+    const sessionRes = await fetch('/api/session/user', { credentials: 'include' });
+    if (!sessionRes.ok) {
+      content.innerHTML = '⚠️ No user session found. Please log in first.';
+      return;
+    }
+    const { userName } = await sessionRes.json();
+
+    // Fetch ID request by username
+    const res = await fetch(`/api/requests/user/byusername/${encodeURIComponent(userName)}`, { credentials: 'include' });
+    if (!res.ok) throw new Error('Failed to fetch request status');
+
+    const request = await res.json();
+    if (!request) {
+      content.innerHTML = '❌ You haven’t submitted an ID request yet.';
+      return;
+    }
+
+    const status = request.status || 'PENDING';
+    const submittedDate = new Date(request.submittedAt).toLocaleDateString(undefined, {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    content.innerHTML = `
+      <p><strong>Status:</strong> 
+        <span class="badge bg-${getStatusColor(status)}">${status}</span>
+      </p>
+      <p><strong>Submitted On:</strong> ${submittedDate}</p>
+    `;
+
+  } catch (err) {
+    console.error('❌ Error loading ID request:', err);
+    content.innerHTML = '⚠️ Could not load your ID request status.';
+  }
+}
+
+// Helper: badge color
+function getStatusColor(status) {
+  switch ((status || '').toUpperCase()) {
+    case 'PENDING': return 'warning';
+    case 'ACCEPTED': return 'success';
+    case 'ACCEPTED - PENDING': return 'info';
+    case 'RELEASING': return 'primary';
+    case 'RELEASED': return 'dark';
+    case 'DECLINED': return 'danger';
+    default: return 'secondary';
+  }
+}
+
+
+
+// Open Career Survey Modal
+// Open Career Survey Modal
+window.openCareerSurvey = async function(career) {
+  try {
+    // 1️⃣ Fetch user data
+    const res = await fetch('/api/fullInformation/me', { credentials: 'include' });
+    if (!res.ok) throw new Error('Failed to load profile');
+    const data = await res.json();
+
+    const userId = data.id;
+    const careerId = career?.id;
+    if (!userId || !careerId) return showNotification("❌ User ID or Career ID missing");
+
+    // 2️⃣ Check if survey already submitted
+    const checkRes = await fetch(`/api/responses/check?userId=${userId}&careerId=${careerId}`);
+    const checkData = await checkRes.json();
+    if (checkData.submitted) {
+      return showNotification(
+        `⚠️ You already submitted this survey on ${new Date(checkData.dateSubmitted).toLocaleDateString()}.`
+      );
+    }
+
+    // 3️⃣ Show modal
+    const modalEl = document.getElementById("applicationSurveyModal");
+    const modal = new bootstrap.Modal(modalEl, { backdrop: "static", keyboard: false });
+    modal.show();
+
+    // 4️⃣ Populate fields after modal is fully rendered
+    modalEl.addEventListener('shown.bs.modal', () => {
+      const modalBody = modalEl.querySelector('.modal-body');
+
+      // Employment Section
+      modalBody.querySelector('#employmentFirstName').value = data.firstName || "";
+      modalBody.querySelector('#employmentLastName').value = data.lastName || "";
+      modalBody.querySelector('#employmentPhoneNo').value = data.phoneNo || "";
+      modalBody.querySelector('#employmentEmail').value = data.personalEmail || "";
+      modalBody.querySelector('#employmentStatusDisplay').value = data.employmentStatus || "Not Set";
+
+      // Survey Section
+      modalBody.querySelector('#surveyFirstName').value = data.firstName || "";
+      modalBody.querySelector('#surveyLastName').value = data.lastName || "";
+
+      // Hidden IDs
+      modalBody.querySelector('#combinedCareerId').value = careerId;
+      modalBody.querySelector('#combinedUserId').value = userId;
+
+      // Hide survey & submit initially
+      modalBody.querySelector('#surveySection').style.display = "none";
+      modalBody.querySelector('#finalSubmitBtn').style.display = "none";
+    });
+
+  } catch (err) {
+    console.error("❌ Failed to open modal:", err);
+    showNotification("❌ Failed to open survey modal");
+  }
+};
+
+
+
+
+document.getElementById("resumeUpload")?.addEventListener("change", async function() {
+  if (this.files.length === 0) return;
+
+  try {
+    // 1️⃣ Get current user info
+    const res = await fetch('/api/fullInformation/me', { credentials: 'include' });
+    if (!res.ok) throw new Error('Failed to load profile');
+    const userData = await res.json();
+    const userId = userData.id;
+
+    // 2️⃣ Get career ID
+    const careerId = parseInt(document.getElementById("combinedCareerId").value, 10);
+    if (!userId || !careerId) return showNotification("❌ User ID or Career ID missing");
+
+    // 3️⃣ Check if user already submitted
+    const checkRes = await fetch(`/api/responses/check?userId=${userId}&careerId=${careerId}`);
+    const checkData = await checkRes.json();
+
+    const submitBtn = document.getElementById("finalSubmitBtn");
+    const surveySection = document.getElementById("surveySection");
+    const resumeInput = document.getElementById("resumeUpload");
+
+    if (checkData.submitted) {
+      showNotification(`⚠️ You already submitted this survey on ${new Date(checkData.dateSubmitted).toLocaleString()}.`);
+
+      // Disable submit button
+      submitBtn.disabled = true;
+      submitBtn.title = "You have already submitted this survey";
+
+      // Clear resume input and hide survey
+      resumeInput.value = ""; // clear file input
+      surveySection.style.display = "none";
+
+      return;
+    }
+
+    // First-time upload: show survey & enable submit button
+    surveySection.style.display = "block";
+    submitBtn.style.display = "inline-block";
+    submitBtn.disabled = false;
+    submitBtn.title = "";
+
+  } catch (err) {
+    console.error("❌ Error checking submission:", err);
+    showNotification("❌ Failed to verify submission");
+  }
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("applicationSurveyForm");
+  if (!form) return;
+
+  form.addEventListener("submit", async function(ev) {
+    ev.preventDefault();
+
+    const submitBtn = document.getElementById("finalSubmitBtn");
+    submitBtn.disabled = true;
+
+    try {
+      // 1️⃣ Get current user data
+      const userRes = await fetch("/api/fullInformation/me", { credentials: "include" });
+      if (!userRes.ok) throw new Error("Failed to fetch user data");
+      const userData = await userRes.json();
+      const userId = userData.id;
+
+      const careerId = parseInt(document.getElementById("combinedCareerId")?.value, 10);
+      if (!userId || !careerId) {
+        submitBtn.disabled = false;
+        return showNotification("❌ User ID or Career ID missing");
+      }
+
+      // 2️⃣ Check if already submitted
+      const checkRes = await fetch(`/api/responses/check?userId=${userId}&careerId=${careerId}`);
+      const checkData = await checkRes.json();
+      if (checkData.submitted) {
+        submitBtn.disabled = true;
+        return showNotification(`⚠️ You already submitted this survey for this career on ${new Date(checkData.dateSubmitted).toLocaleString()}.`);
+      }
+
+      // 3️⃣ Safely get employment fields
+      const firstName = document.getElementById("employmentFirstName")?.value.trim() || "";
+      const lastName = document.getElementById("employmentLastName")?.value.trim() || "";
+      const phoneNo = document.getElementById("employmentPhoneNo")?.value.trim() || "";
+      const email = document.getElementById("employmentEmail")?.value.trim() || "";
+      const employmentStatus = document.getElementById("employmentStatusDisplay")?.textContent.trim() || "";
+      const resumeFile = document.getElementById("resumeUpload")?.files[0] || null;
+
+      // 4️⃣ Safely get survey fields
+      const surveyFirstName = document.getElementById("surveyFirstName")?.value.trim() || "";
+      const surveyLastName = document.getElementById("surveyLastName")?.value.trim() || "";
+      const interested = document.querySelector('input[name="interested"]:checked')?.value || "";
+
+      // 5️⃣ Validate required fields
+      if (!firstName || !lastName || !phoneNo || !email || !employmentStatus || !resumeFile) {
+        submitBtn.disabled = false;
+        return showNotification("❌ Please complete all employment fields and upload your resume.");
+      }
+
+      if (!surveyFirstName || !surveyLastName || !interested) {
+        submitBtn.disabled = false;
+        return showNotification("❌ Please complete all survey fields.");
+      }
+
+      // 6️⃣ Submit Application (multipart/form-data)
+      const appData = new FormData();
+      appData.append("careerId", careerId);
+      appData.append("firstName", firstName);
+      appData.append("lastName", lastName);
+      appData.append("phoneNo", phoneNo);
+      appData.append("email", email);
+      appData.append("resume", resumeFile);
+
+      const appRes = await fetch("/api/applications/add", { method: "POST", body: appData });
+      if (!appRes.ok) throw new Error("Application submission failed");
+
+      // 7️⃣ Submit Survey (JSON)
+      const surveyPayload = {
+        userId,
+        careerId,
+        firstName: surveyFirstName,
+        lastName: surveyLastName,
+        interested,
+        employmentStatus
+      };
+
+      const surveyRes = await fetch("/api/responses/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(surveyPayload)
+      });
+
+      if (!surveyRes.ok) {
+        const errData = await surveyRes.json();
+        throw new Error(errData.error || "Survey submission failed");
+      }
+
+      // 8️⃣ Success: hide modal and reset
+      bootstrap.Modal.getInstance(document.getElementById("applicationSurveyModal"))?.hide();
+      showNotification("✅ Application & Survey submitted successfully!");
+      document.getElementById("resumeUpload").value = "";
+      document.getElementById("surveySection").style.display = "none";
+
+    } catch (err) {
+      console.error("❌ Submission error:", err);
+      showNotification(`❌ Failed to submit: ${err.message}`);
+      submitBtn.disabled = false;
+    }
+  });
+});
+
+
+
+
+
+
+
+
+
+window.filterUserApplicationsByMonth = function() {
+  const selectedMonth = document.getElementById("userMonthFilter").value; // YYYY-MM
+  if (!selectedMonth) return;
+
+  const [selYear, selMonth] = selectedMonth.split('-').map(Number); // 2025-10 → 2025, 10
+
+  const rows = document.querySelectorAll("#applicationsTableBody tr");
+  rows.forEach(row => {
+    const dateAppliedText = row.querySelector("td:nth-child(3)")?.innerText;
+    if (!dateAppliedText) return;
+
+    const date = new Date(dateAppliedText);
+    const rowYear = date.getFullYear();
+    const rowMonth = date.getMonth() + 1; // JS months: 0-11
+
+    row.style.display = (rowYear === selYear && rowMonth === selMonth) ? "" : "none";
+  });
+}
+
+window.resetUserApplicationsFilter = function() {
+  document.getElementById("userMonthFilter").value = "";
+  const rows = document.querySelectorAll("#applicationsTableBody tr");
+  rows.forEach(row => row.style.display = "");
+}
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JOBS RESPONSE | TUP - Cavite</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="/Logo2.png">
+  <style>
+    body { background:#8d8d8d; color:#111827; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+    .topbar { background: linear-gradient(175deg, #882323 55%, #000000 60%); }
+    .card-surface { background:#fff; border:1px solid #eef2f6; border-radius:10px; box-shadow:0 6px 18px rgba(16,24,40,0.04); }
+    .btn-primary-accent { background:#0b5cff; border:none; color:#fff; }
+    .small-muted { color:#64748b; font-size:.88rem; }
+    .form-control, .form-select { border-radius:8px; }
+    .table thead th { border-bottom:3px solid #000000; font-size: 15px; }
+    #loader-wrapper { position: fixed; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; background:rgb(230, 230, 230); z-index:1400; }
+    .progress-bar-custom { left: 100px; width:0%; height:10px; background-color: maroon; border-radius:6px; transition: width .2s linear; margin: auto;}
+    @media (max-width: 769px) { .topbar .container { gap: .10rem; } }
+@media print {
+  body * {
+    visibility: hidden; /* hide everything by default */
+  }
+
+  /* Show only this table and its title */
+  #responseTableTitle,
+  #responseTable,
+  #responseTable * {
+    visibility: visible;
+  }
+
+  /* Position the title and table */
+  #responseTableTitle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  #responseTable {
+    position: absolute;
+    left: 0;
+    top: 60px; /* leave space for title */
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <nav class="topbar py-2">
+    <div class="container d-flex align-items-center gap-3">
+      <a class="btn btn-outline-light btn-sm d-flex align-items-center gap-1"
+        href="/Rm8Zp2Xy7-LtVf_9qR3dKp6Gh1jL5Ww4NzTyUq">
+        <i class="fa-solid fa-arrow-left"></i>
+        BACK
+      </a>
+      <div>
+        <div class="fw-bold text-white">
+          TUP Cavite Alumni Web Portal
+        </div>
+        <div class="small-muted text-white">
+          Career Survey — Admin
+        </div>
+      </div>
+      <div class="ms-auto d-flex gap-2">
+        <button id="printBtn" class="btn btn-light btn-sm" title="Print"><i class="fa-solid fa-print"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="container my-4">
+    <div class="row g-4">
+      <!-- Left: controls -->
+      <div class="col-lg-4">
+        <div class="card-surface p-3">
+          <label class="form-label small-muted mb-1">Search</label>
+          <input id="searchInput" class="form-control mb-3" placeholder="Search by name, status, work..." />
+
+          <label class="form-label small-muted mb-1">Page</label>
+          <select id="pageSelect" class="form-select mb-3"></select>
+
+          <div class="d-flex justify-content-between align-items-center">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: table -->
+      <div class="col-lg-8">
+        <div class="card-surface p-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="responseTable">
+            <thead>
+              <tr>
+                <th>FIRST NAME</th>
+                <th>LAST NAME</th>
+                <th>COMPANY NAME</th>
+                <th>POSITION</th>
+                <th>INTERESTED</th>
+                <th>EMPLOYMENT STATUS</th>
+                <th>DATE SUBMITTED</th>
+              </tr>
+            </thead>
+
+              <tbody id="careerTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+          <nav class="mt-3">
+            <ul id="pagination" class="pagination justify-content-center mb-0"></ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Loader -->
+  <div id="loader-wrapper" role="status" aria-live="polite">
+    <div style="text-align:center;">
+      <img src="Logo2.png" alt="logo" style="height:200px; margin-bottom:10px;">
+      <div style="font-weight:700; letter-spacing:.6px; margin-bottom:8px;">TUP Cavite Alumni Web Portal</div>
+      <div style="width:360px; margin: auto; background:#f0f2f5; border-radius:8px; padding:6px;">
+        <div id="progress-bar" class="progress-bar-custom"></div>
+      </div>
+      <div id="percentage" style="margin-top:10px; color:#6b7280;">0%</div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index:14000">
+    <div id="toastWrap"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const tbody = document.querySelector('#careerTableBody');
+const pageSelect = document.getElementById('pageSelect');
+const printBtn = document.getElementById('printBtn');
+const searchInput = document.getElementById('searchInput');
+
+const ROWS_PER_PAGE = 50;
+let currentPage = 1;
+let allUniqueRows = []; // ⬅️ Store UNIQUE rows globally
+let filteredRows = [];  // ⬅️ Rows after applying search
+
+// Print table
+printBtn.addEventListener('click', () => window.print());
+
+// Page select
+pageSelect.addEventListener('change', () => renderPage(+pageSelect.value));
+
+// Search input — just filter locally
+searchInput.addEventListener('input', () => {
+  const search = searchInput.value.trim().toUpperCase();
+  filteredRows = allUniqueRows.filter(r => {
+    const text = [
+      r.firstName,
+      r.lastName,
+      r.company || r.companyName,
+      r.careerTitle || r.position,
+      r.interested,
+      r.employmentStatus,
+      r.dateSubmitted
+    ]
+      .map(s => (s || '').toString().toUpperCase())
+      .join(' ');
+
+    return !search || text.includes(search);
+  });
+
+  renderPage(1);
+});
+
+// 🔥 LOAD ALL DATA ONCE
+async function loadAllData() {
+  try {
+    const url = `/api/responses?page=1&limit=999999`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(await res.text());
+
+    const { rows } = await res.json();
+
+    // Remove duplicates
+    const seen = new Set();
+    allUniqueRows = [];
+
+    rows.forEach(r => {
+      const firstName = (r.firstName || 'N/A').toUpperCase().trim();
+      const lastName = (r.lastName || 'N/A').toUpperCase().trim();
+      const company = (r.company || r.companyName || 'N/A').toUpperCase().trim();
+
+      const key = `${firstName}||${lastName}||${company}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        allUniqueRows.push(r);
+      }
+    });
+
+    // Initially, all rows are visible
+    filteredRows = [...allUniqueRows];
+    renderPage(1);
+
+  } catch (err) {
+    console.error(err);
+    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-danger">FAILED TO LOAD DATA</td></tr>';
+  }
+}
+
+// 🔥 RENDER PAGE BASED ON filteredRows
+function renderPage(page = 1) {
+  currentPage = page;
+
+  const total = filteredRows.length;
+  const totalPages = Math.ceil(total / ROWS_PER_PAGE);
+
+  tbody.innerHTML = '';
+
+  if (total === 0) {
+    tbody.innerHTML =
+      '<tr><td colspan="8" class="text-center">NO DATA AVAILABLE</td></tr>';
+    return;
+  }
+
+  const start = (page - 1) * ROWS_PER_PAGE;
+  const end = start + ROWS_PER_PAGE;
+  const pageRows = filteredRows.slice(start, end);
+
+const formatDate = (dateStr) => 
+  dateStr ? new Date(dateStr).toLocaleDateString('en-US', {
+    month: 'long',
+    day: '2-digit',
+    year: 'numeric'
+  }).toUpperCase() : 'N/A';
+
+pageRows.forEach(r => {
+  const tr = document.createElement('tr');
+  const position = r.careerTitle || r.position || 'N/A';
+
+  [
+    r.firstName,
+    r.lastName,
+    r.company || r.companyName,
+    position,
+    r.interested,
+    r.employmentStatus,
+    formatDate(r.dateSubmitted)
+  ].forEach(value => {
+    const td = document.createElement('td');
+    td.textContent = value || 'N/A';
+    tr.appendChild(td);
+  });
+
+  tbody.appendChild(tr);
+});
+
+
+  // Update pagination dropdown
+  pageSelect.innerHTML = '';
+  for (let i = 1; i <= totalPages; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `Page ${i}`;
+    if (i === currentPage) opt.selected = true;
+    pageSelect.appendChild(opt);
+  }
+}
+
+// INITIAL LOAD WITH LOADER
+window.addEventListener('DOMContentLoaded', () => {
+  let percentage = 0;
+  const loaderWrapper = document.getElementById("loader-wrapper");
+  const progressBar = document.getElementById("progress-bar");
+  const percentageText = document.getElementById("percentage");
+
+  const loadingInterval = setInterval(() => {
+    if (percentage < 100) {
+      percentage++;
+      progressBar.style.width = percentage + '%';
+      percentageText.textContent = percentage + '%';
+    } else {
+      clearInterval(loadingInterval);
+      loaderWrapper.style.display = 'none';
+      loadAllData(); // ⬅️ LOAD ALL UNIQUE DATA
+    }
+  }, 20);
+});
+
+
+
+</script>
+
+</body>
+</html>

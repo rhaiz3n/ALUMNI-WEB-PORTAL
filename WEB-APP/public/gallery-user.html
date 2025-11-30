@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Gallery – Image Zoom</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/Logo2.png">
+<style>
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #bebebe;
+  color: #111827;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Transparent background logo overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('logo2.png') no-repeat center center;
+  background-size: 600px auto; /* ✅ Change size here (e.g. 150px, 400px, etc.) */
+  opacity: 0.30;               /* ✅ Adjust transparency (0 = invisible, 1 = full) */
+  pointer-events: none;        /* Keeps it unclickable */
+  z-index: -1;                 /* Puts it behind everything */
+}
+.navbar-brand img {
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* Image Card */
+.image-card {
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+.image-card:hover {
+  transform: scale(1.03);
+}
+.image-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Zoom Overlay */
+.image-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+.image-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+.image-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  animation: zoomIn 0.3s ease;
+}
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.close-btn:hover {
+  color: #ff4444;
+}
+
+/* Contact Section */
+.contact-section {
+  background: #3b0e0e;
+  color: #fff;
+  padding: 2rem 0;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.contact-section a {
+  color: #fff;
+  margin: 0 0.5rem;
+  font-size: 1.5rem;
+}
+.event-gallery-title {
+  font-family: 'Alegreya', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #343a40;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, #882323, #555555);
+  color: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.event-gallery-title::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255,255,255,0.15);
+  transform: rotate(45deg);
+  transition: all 0.5s ease;
+}
+.event-gallery-title:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+.event-gallery-title:hover::before {
+  top: -10%;
+  left: -10%;
+}
+
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 3rem;
+  cursor: pointer;
+  user-select: none;
+  padding: 0 12px;
+  background: rgba(0, 0, 0, 0);
+  border-radius: 50%;
+  display: none; /* Hidden by default */
+  z-index: 3000;
+  transition: background 0.2s ease;
+}
+.nav-btn:hover {
+  background: rgba(0, 0, 0, 0);
+}
+.nav-btn.left { left: 20px; }
+.nav-btn.right { right: 20px; }
+
+</style>
+</head>
+<body>
+
+
+
+<!-- Navbar -->
+<nav class="navbar shadow-sm px-3" style="background: linear-gradient(175deg, #882323 55%, #000000 60%);">
+  <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap">
+    <a class="d-flex align-items-center text-decoration-none" href="#">
+      <img src="Logo2.png" alt="Logo" class="me-2" style="height:50px; width:auto;">
+      <span class="fw-bold text-white text-wrap text-center text-lg-start">
+        TUP Cavite Alumni Web Portal
+      </span>
+    </a>
+    <button class="btn btn-outline-light mt-2 mt-lg-0 ms-auto" id="backBtn">HOME</button>
+  </div>
+</nav>
+
+<!-- Gallery -->
+<div class="container py-4">
+  <div class="text-center my-5">
+    <h2 class="event-gallery-title d-inline-block position-relative" style="font-family: 'Albert Sans', sans-serif;">
+  GALLERY
+</h2>
+  </div>
+  <div class="row" id="flipGrid"></div>
+</div>
+
+<div class="image-overlay" id="imageOverlay">
+  <span class="close-btn" id="closeBtn">&times;</span>
+
+  <!-- Left / Previous button -->
+  <span class="nav-btn left" id="prevBtn">&#10094;</span>
+
+  <!-- Zoomed Image -->
+  <img id="overlayImage" src="" alt="Zoomed">
+
+  <!-- Right / Next button -->
+  <span class="nav-btn right" id="nextBtn">&#10095;</span>
+</div>
+
+
+
+
+<!-- Contact Section -->
+<div class="contact-section">
+  <p>Connect with us: tupc.alumni@tup.edu.ph</p>
+  <a href="https://www.facebook.com/TUPCAA" target="_blank"
+    class="d-inline-flex align-items-center justify-content-center rounded-circle"
+    style="width:37px; height:37px; background:#1877f2; color:white;">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.tupcavite.edu.ph/" target="_blank">
+    <img src="Logo.png" alt="Logo" style="width:40px; height:40px; border-radius:50%;">
+  </a>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+<script>
+let galleryImages = []; // Stores all gallery items
+
+async function loadGallery() {
+  try {
+    const res = await fetch('/api/gallery');
+    if (!res.ok) throw new Error(await res.text());
+    const { items } = await res.json();
+    const grid = document.getElementById('flipGrid');
+    grid.innerHTML = '';
+    galleryImages = items;
+
+    items.forEach((item, index) => {
+      const col = document.createElement('div');
+      col.className = 'col-12 col-sm-6 col-md-4 col-lg-3';
+      col.innerHTML = `
+        <div class="image-card">
+          <img src="${item.image}" alt="${item.title}" data-index="${index}">
+        </div>`;
+      grid.appendChild(col);
+    });
+
+    // Click to open overlay
+    document.querySelectorAll('.image-card img').forEach(img => {
+      img.addEventListener('click', () => showOverlay(+img.dataset.index));
+    });
+
+  } catch (err) {
+    console.error('❌ Failed to load gallery:', err.message);
+  }
+}
+
+function showOverlay(index) {
+  const overlay = document.getElementById('imageOverlay');
+  const overlayImg = document.getElementById('overlayImage');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  overlay.classList.add('active');
+  overlay.style.display = 'flex';
+
+  overlayImg.src = galleryImages[index].image;
+  overlayImg.dataset.index = index;
+
+  // Show nav buttons
+  prevBtn.style.display = 'block';
+  nextBtn.style.display = 'block';
+}
+
+// Navigate images
+function navigateOverlay(direction) {
+  const overlayImg = document.getElementById('overlayImage');
+  let index = +overlayImg.dataset.index;
+  index += direction;
+
+  // Wrap around
+  if (index < 0) index = galleryImages.length - 1;
+  if (index >= galleryImages.length) index = 0;
+
+  overlayImg.src = galleryImages[index].image;
+  overlayImg.dataset.index = index;
+}
+
+// Event listeners
+document.getElementById('prevBtn').addEventListener('click', () => navigateOverlay(-1));
+document.getElementById('nextBtn').addEventListener('click', () => navigateOverlay(1));
+
+// Close overlay
+document.getElementById('closeBtn').addEventListener('click', () => {
+  const overlay = document.getElementById('imageOverlay');
+  overlay.classList.remove('active');
+  overlay.style.display = 'none';
+  document.getElementById('prevBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+});
+
+// Close overlay if clicked outside image
+document.getElementById('imageOverlay').addEventListener('click', e => {
+  if (e.target.id === 'imageOverlay') {
+    e.target.classList.remove('active');
+    e.target.style.display = 'none';
+    document.getElementById('prevBtn').style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'none';
+  }
+});
+
+
+
+// Back button logic
+document.getElementById('backBtn').addEventListener('click', () => window.history.back());
+
+// Overlay Close
+document.getElementById('closeBtn').addEventListener('click', () =>
+  document.getElementById('imageOverlay').classList.remove('active')
+);
+document.getElementById('imageOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'imageOverlay') e.target.classList.remove('active');
+});
+
+// Scroll hide/show contact
+let lastScrollTop = 0;
+const contact = document.querySelector('.contact-section');
+window.addEventListener('scroll', () => {
+  const st = window.pageYOffset || document.documentElement.scrollTop;
+  contact.style.transform = (st > lastScrollTop) ? 'translateY(100%)' : 'translateY(0)';
+  lastScrollTop = st <= 0 ? 0 : st;
+});
+
+
+ loadGallery();
+</script>
+
+</body>
+</html>
